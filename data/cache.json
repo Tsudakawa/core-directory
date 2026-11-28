@@ -342,76 +342,6 @@
       "warnings": [],
       "asset_sha256": "2b4b541e8aab0a3f77e65bff11e790c85e42a038d1de10cee82df4273a586a2b"
     },
-    "636008033": {
-      "repo_id": 1415027463,
-      "repo": "alanswx/Apple-IIgs_GameBub",
-      "release_id": 411315911,
-      "release_tag": "v0.1.0",
-      "release_url": "https://github.com/alanswx/Apple-IIgs_GameBub/releases/tag/v0.1.0",
-      "published_at": "2026-10-13T05:32:58Z",
-      "allow_legacy": true,
-      "asset_id": 636008033,
-      "asset_name": "AppleIIgs_GameBub_20261012.zip",
-      "asset_size": 739837,
-      "asset_updated_at": "2026-10-13T05:32:57Z",
-      "download_url": "https://github.com/alanswx/Apple-IIgs_GameBub/releases/download/v0.1.0/AppleIIgs_GameBub_20261012.zip",
-      "scanned_at": "2026-11-23T06:36:04Z",
-      "cores": [
-        {
-          "id": "alanswx.AppleIIgs",
-          "name": "Apple IIgs",
-          "author": "Alan Steremberg",
-          "description": null,
-          "version": "0.0.1",
-          "release_date": null,
-          "url": null,
-          "license": "GPL-3.0",
-          "min_firmware": null,
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "cores/alanswx.AppleIIgs",
-          "zip_layout": "cores/<id>"
-        }
-      ],
-      "warnings": [],
-      "asset_sha256": "def63eed6004a873c0ebe8ed2f06e8dead3309b25320e3bdb2acec07ebd03d23"
-    },
-    "644108649": {
-      "repo_id": 1420236296,
-      "repo": "alanswx/MCR_GameBub",
-      "release_id": 413903577,
-      "release_tag": "v0.6.0",
-      "release_url": "https://github.com/alanswx/MCR_GameBub/releases/tag/v0.6.0",
-      "published_at": "2026-10-15T14:22:37Z",
-      "allow_legacy": true,
-      "asset_id": 644108649,
-      "asset_name": "MCR_GameBub_v0.6.0.zip",
-      "asset_size": 795764,
-      "asset_updated_at": "2026-10-15T14:22:35Z",
-      "download_url": "https://github.com/alanswx/MCR_GameBub/releases/download/v0.6.0/MCR_GameBub_v0.6.0.zip",
-      "scanned_at": "2026-11-23T06:36:06Z",
-      "cores": [
-        {
-          "id": "alanswx.MCR",
-          "name": "Bally Midway MCR",
-          "author": "Alan Steremberg",
-          "description": null,
-          "version": "0.6.0",
-          "release_date": null,
-          "url": null,
-          "license": "See source notices",
-          "min_firmware": null,
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "cores/alanswx.MCR",
-          "zip_layout": "cores/<id>"
-        }
-      ],
-      "warnings": [],
-      "asset_sha256": "04638267f7f02ba8fa8b81660b8a328bf9f29e7265ec65b71a7a91467228194d"
-    },
     "734564967": {
       "repo_id": 1429210524,
       "repo": "Tsudakawa/PcEngine-TG-16-Mister-port-for-Game-Bub",
@@ -868,6 +798,111 @@
           ],
           "core_path": "cores/alanswx.ColecoVision",
           "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "805057750": {
+      "repo_id": 1421213255,
+      "repo": "alanswx/Universal_GameBub",
+      "release_id": 461660459,
+      "release_tag": "v0.3.0",
+      "release_url": "https://github.com/alanswx/Universal_GameBub/releases/tag/v0.3.0",
+      "published_at": "2026-11-28T15:36:46Z",
+      "allow_legacy": false,
+      "asset_id": 805057750,
+      "asset_name": "Universal_GameBub_v0.3.0.zip",
+      "asset_size": 989245,
+      "asset_sha256": "0a7512af80ea9cf72701fdb9d99c7ccdee553278a80467d4e2150db396b2809e",
+      "asset_updated_at": "2026-11-28T15:36:45Z",
+      "download_url": "https://github.com/alanswx/Universal_GameBub/releases/download/v0.3.0/Universal_GameBub_v0.3.0.zip",
+      "scanned_at": "2026-11-28T21:54:05Z",
+      "cores": [
+        {
+          "id": "alanswx.Universal",
+          "name": "Universal Arcade",
+          "author": "Rodimus, Alan Steremberg",
+          "description": "Universal arcade boards (Lady Bug, Mr. Do!, Cosmic Alien, Space Panic and more). MiSTer core by Rodimus; Lady Bug board by Arnim Laeuger. Game Bub port by Alan Steremberg (alanswx).",
+          "version": "0.3.0",
+          "release_date": "2026-11-28",
+          "url": "https://github.com/alanswx/Universal_GameBub",
+          "license": "See component notices",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/alanswx.Universal",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "805059981": {
+      "repo_id": 1420236296,
+      "repo": "alanswx/MCR_GameBub",
+      "release_id": 461660934,
+      "release_tag": "v0.7.0",
+      "release_url": "https://github.com/alanswx/MCR_GameBub/releases/tag/v0.7.0",
+      "published_at": "2026-11-28T15:37:32Z",
+      "allow_legacy": false,
+      "asset_id": 805059981,
+      "asset_name": "MCR_GameBub_v0.7.0.zip",
+      "asset_size": 792086,
+      "asset_sha256": "fdd6e6536eed7b7210703073d29d5b112e670f5eb66fdd1882a0525c6c9accfd",
+      "asset_updated_at": "2026-11-28T15:37:32Z",
+      "download_url": "https://github.com/alanswx/MCR_GameBub/releases/download/v0.7.0/MCR_GameBub_v0.7.0.zip",
+      "scanned_at": "2026-11-28T21:54:04Z",
+      "cores": [
+        {
+          "id": "alanswx.MCR",
+          "name": "Bally Midway MCR",
+          "author": "Dar, Alan Steremberg",
+          "description": "Bally Midway MCR1, MCR2, MCR3 and MCR3 Mono arcade boards (Tapper, Tron, Journey, Discs of Tron and more). MiSTer cores by Dar (darfpga). Game Bub port by Alan Steremberg (alanswx).",
+          "version": "0.7.0",
+          "release_date": "2026-11-28",
+          "url": "https://github.com/alanswx/MCR_GameBub",
+          "license": "See source notices",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/alanswx.MCR",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "805568734": {
+      "repo_id": 1415027463,
+      "repo": "alanswx/Apple-IIgs_GameBub",
+      "release_id": 461768801,
+      "release_tag": "v0.2.0",
+      "release_url": "https://github.com/alanswx/Apple-IIgs_GameBub/releases/tag/v0.2.0",
+      "published_at": "2026-11-28T18:29:27Z",
+      "allow_legacy": false,
+      "asset_id": 805568734,
+      "asset_name": "AppleIIgs_GameBub_v0.2.0.zip",
+      "asset_size": 807228,
+      "asset_sha256": "dd79d522b2c92140c6a71def3f8986c18c7a6cb9876e457c772b654a3b7f79e9",
+      "asset_updated_at": "2026-11-28T18:29:27Z",
+      "download_url": "https://github.com/alanswx/Apple-IIgs_GameBub/releases/download/v0.2.0/AppleIIgs_GameBub_v0.2.0.zip",
+      "scanned_at": "2026-11-28T21:54:03Z",
+      "cores": [
+        {
+          "id": "alanswx.AppleIIgs",
+          "name": "Apple IIgs",
+          "author": "Alan Steremberg",
+          "description": "Apple IIgs (ROM 01 / ROM 3), port of the MiSTer core: 3.5\" WOZ disks, a ProDOS hard disk, gamepad mouse and keys, on-screen keyboard.",
+          "version": "0.2.0",
+          "release_date": "2026-11-28",
+          "url": "https://github.com/alanswx/Apple-IIgs_GameBub",
+          "license": "GPL-3.0",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "alanswx.AppleIIgs",
+          "zip_layout": "<id>"
         }
       ],
       "warnings": []
