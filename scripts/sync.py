@@ -47,6 +47,17 @@ MAX_DESCRIPTION_BYTES = 256
 MAX_URL_BYTES = 128
 TEMPLATE_CORE_IDS = {"Demo.DemoCore"}
 RESERVED_AUTHOR_ID_RE = re.compile(r"game.*bub", re.IGNORECASE)
+ALLOWED_METADATA_KEYS = {
+    "id",
+    "name",
+    "author",
+    "description",
+    "version",
+    "release_date",
+    "url",
+    "license",
+}
+ALLOWED_BITSTREAM_KEYS = {"target", "filename"}
 
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 MIN_FIRMWARE_RE = re.compile(r"^\d+\.\d+(?:\.\d+)?(?:-[a-z]+\.?\d+)?$", re.IGNORECASE)
@@ -220,6 +231,10 @@ def validate_core_json(
     metadata = doc.get("metadata")
     if not isinstance(metadata, dict):
         return None, "missing 'metadata' object"
+    unknown_meta = sorted(set(metadata.keys()) - ALLOWED_METADATA_KEYS)
+    if unknown_meta:
+        hint = " (min_firmware belongs at the top level)" if "min_firmware" in unknown_meta else ""
+        return None, f"unknown metadata key(s): {', '.join(repr(k) for k in unknown_meta)}{hint}"
 
     core_id = metadata.get("id")
     name = metadata.get("name")
@@ -258,6 +273,9 @@ def validate_core_json(
     for idx, bs in enumerate(bitstreams):
         if not isinstance(bs, dict):
             return None, f"bitstreams[{idx}] must be an object"
+        unknown_bs = sorted(set(bs.keys()) - ALLOWED_BITSTREAM_KEYS)
+        if unknown_bs:
+            return None, f"bitstreams[{idx}] unknown key(s): {', '.join(repr(k) for k in unknown_bs)}"
         target = bs.get("target")
         filename = bs.get("filename")
         if not isinstance(target, str):

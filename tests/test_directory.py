@@ -65,13 +65,19 @@ class TestCoreDirectory(unittest.TestCase):
         self.assertEqual(cores[0]["id"], "Dev.Sample")
         self.assertEqual(cores[0]["targets"], ["gamebub_rev4"])
 
-        # Key rejections: bad/reserved ID, UTF-8 byte overflow, missing version/min_firmware, missing bitstream, oversized JSON
+        # Key rejections: bad/reserved ID, UTF-8 byte overflow, missing version/min_firmware, unknown keys, missing bitstream, oversized JSON
+        bad_meta_key = json.loads(core_json())
+        bad_meta_key["metadata"]["min_firmware"] = "1.1.0"
+        bad_bs_key = json.loads(core_json())
+        bad_bs_key["bitstreams"][0]["extra"] = True
         bad_cases = [
             {"cores/NoDot/core.json": core_json("NoDot"), "cores/NoDot/top.bit": b"\x00"},
             {"cores/Game-Bub.GBA/core.json": core_json("Game-Bub.GBA"), "cores/Game-Bub.GBA/top.bit": b"\x00"},
             {"cores/Dev.Sample/core.json": core_json(name="é" * 17), "cores/Dev.Sample/top.bit": b"\x00"},
             {"cores/Dev.Sample/core.json": core_json(version=None), "cores/Dev.Sample/top.bit": b"\x00"},
             {"cores/Dev.Sample/core.json": core_json(min_firmware=None), "cores/Dev.Sample/top.bit": b"\x00"},
+            {"cores/Dev.Sample/core.json": json.dumps(bad_meta_key), "cores/Dev.Sample/top.bit": b"\x00"},
+            {"cores/Dev.Sample/core.json": json.dumps(bad_bs_key), "cores/Dev.Sample/top.bit": b"\x00"},
             {"cores/Dev.Sample/core.json": core_json()},
             {"cores/Dev.Sample/core.json": b"{" + b" " * (sync.MAX_CORE_JSON_BYTES + 1) + b"}", "cores/Dev.Sample/top.bit": b"\x00"},
         ]
