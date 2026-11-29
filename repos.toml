@@ -72,3 +72,6 @@ repo = "Tsudakawa/Tecmo-Arcade-Classics-Game-bub-core-"
 
 [[repos]]
 repo = "Wenwald/gamebub-2600"
+
+[[repos]]
+repo = "yankaihero/gamebub-cps1"
