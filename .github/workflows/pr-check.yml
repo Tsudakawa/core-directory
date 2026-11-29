@@ -25,43 +25,128 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run unit tests
+        id: unit-tests
         run: python3 -m unittest discover -s tests -v
 
       - name: Test static site build
+        id: build-test
+        if: always() && steps.unit-tests.outcome == 'success'
         run: python3 scripts/build.py --out /tmp/pr-site
 
       - name: Validate repos.toml and dry-run added or modified repos
+        if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BASE_REF: ${{ github.base_ref }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          UNIT_OUTCOME: ${{ steps.unit-tests.outcome }}
+          BUILD_OUTCOME: ${{ steps.build-test.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           python3 - <<'EOF'
-          import os, subprocess, sys, tomllib
+          import json, os, subprocess, sys, tomllib
           from pathlib import Path
+
           sys.path.insert(0, "scripts")
           import sync
 
-          new_entries = sync.load_repos(Path("repos.toml"))
-          base_ref = os.environ.get("BASE_REF") or "main"
-          base_raw = subprocess.check_output(
-              ["git", "show", f"origin/{base_ref}:repos.toml"], text=True
-          )
-          base_by_key = {
-              e["repo"].strip().lower(): {
-                  "repo": e["repo"].strip(),
-                  "assets": e.get("assets"),
+          out_dir = Path("/tmp/pr-comment")
+          out_dir.mkdir(parents=True, exist_ok=True)
+          body_path = out_dir / "body.md"
+          meta_path = out_dir / "meta.json"
+
+          pre_errors = []
+          if os.environ.get("UNIT_OUTCOME") != "success":
+              pre_errors.append("Unit tests failed.")
+          elif os.environ.get("BUILD_OUTCOME") != "success":
+              pre_errors.append("Static site build failed.")
+
+          changed = []
+          exit_code = 0
+          try:
+              new_entries = sync.load_repos(Path("repos.toml"))
+              base_ref = os.environ.get("BASE_REF") or "main"
+              base_raw = subprocess.check_output(
+                  ["git", "show", f"origin/{base_ref}:repos.toml"], text=True
+              )
+              base_by_key = {
+                  e["repo"].strip().lower(): {
+                      "repo": e["repo"].strip(),
+                      "assets": e.get("assets"),
+                  }
+                  for e in tomllib.loads(base_raw).get("repos", [])
               }
-              for e in tomllib.loads(base_raw).get("repos", [])
-          }
-          changed = [
-              e["repo"]
-              for e in new_entries
-              if base_by_key.get(e["repo"].lower()) != e
-          ]
-          print(f"Validated repos.toml ({len(new_entries)} repos; {len(changed)} added or modified).")
-          if changed:
-              cmd = [sys.executable, "scripts/sync.py", "--dry-run", "--strict"]
+              changed = [
+                  e["repo"]
+                  for e in new_entries
+                  if base_by_key.get(e["repo"].lower()) != e
+              ]
+              print(f"Validated repos.toml ({len(new_entries)} repos; {len(changed)} added or modified).")
+          except Exception as e:
+              exit_code = 1
+              err_msg = f"Failed to validate repos.toml: {e}"
+              print(f"[ERROR] {err_msg}", file=sys.stderr)
+              body_path.write_text(
+                  sync.format_pr_comment(
+                      stats={"cores_total": 0, "cores_found": 0},
+                      warnings=[],
+                      errors=pre_errors + [err_msg],
+                      valid_cores=[],
+                      passed=False,
+                      run_url=os.environ.get("RUN_URL"),
+                  ),
+                  encoding="utf-8",
+              )
+
+          if exit_code == 0 and changed:
+              cmd = [
+                  sys.executable,
+                  "scripts/sync.py",
+                  "--dry-run",
+                  "--strict",
+                  "--pr-comment",
+                  str(body_path),
+              ]
               for repo in changed:
                   cmd += ["--only", repo]
-              subprocess.check_call(cmd)
+              exit_code = subprocess.run(cmd).returncode
+              if pre_errors and body_path.exists():
+                  existing = body_path.read_text(encoding="utf-8")
+                  extra = "\n".join(f"- `{e}`" for e in pre_errors)
+                  body_path.write_text(
+                      existing.replace("Check Passed", "Check Failed") + f"\n**Other checks**\n\n{extra}\n",
+                      encoding="utf-8",
+                  )
+          elif exit_code == 0 and pre_errors:
+              body_path.write_text(
+                  sync.format_pr_comment(
+                      stats={"cores_total": 0, "cores_found": 0},
+                      warnings=[],
+                      errors=pre_errors,
+                      valid_cores=[],
+                      passed=False,
+                      run_url=os.environ.get("RUN_URL"),
+                  ),
+                  encoding="utf-8",
+              )
+
+          should_comment = bool(changed) or bool(pre_errors) or exit_code != 0
+          meta_path.write_text(
+              json.dumps(
+                  {
+                      "pr_number": int(os.environ["PR_NUMBER"]),
+                      "should_comment": should_comment,
+                  }
+              ),
+              encoding="utf-8",
+          )
+          raise SystemExit(exit_code)
           EOF
+
+      - name: Upload PR comment artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-comment
+          path: /tmp/pr-comment/
+          retention-days: 3

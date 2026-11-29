@@ -137,14 +137,38 @@ class TestCoreDirectory(unittest.TestCase):
         repos = [{"repo": "owner/sample", "assets": None}]
         cache = sync.empty_cache()
 
-        sync.sync_repos(repos, cache, client)
+        valid_cores: list[dict[str, object]] = []
+        warnings_out: list[dict[str, object]] = []
+        stats = sync.sync_repos(
+            repos, cache, client, warnings_out=warnings_out, valid_cores_out=valid_cores
+        )
+        self.assertEqual((stats["cores_total"], stats["cores_found"]), (1, 1))
+        self.assertEqual(len(valid_cores), 1)
         self.assertEqual(cache["assets"]["555"]["asset_sha256"], hashlib.sha256(good_zip).hexdigest())
         snapshot = json.dumps(cache, sort_keys=True)
 
         # Second run with unchanged releases must produce zero diff and zero downloads
-        sync.sync_repos(repos, cache, client)
+        valid_cores_2: list[dict[str, object]] = []
+        stats_2 = sync.sync_repos(repos, cache, client, valid_cores_out=valid_cores_2)
         self.assertEqual(client.downloads, 1)
+        self.assertEqual((stats_2["cores_total"], stats_2["cores_found"]), (1, 1))
+        self.assertEqual(len(valid_cores_2), 1)
         self.assertEqual(json.dumps(cache, sort_keys=True), snapshot)
+
+        # PR comment formatting for pass and failure
+        pass_md = sync.format_pr_comment(stats, warnings_out, valid_cores=valid_cores, passed=True)
+        self.assertIn("Core Directory Check Passed", pass_md)
+        self.assertIn("**Cores found:** 1 (1 valid)", pass_md)
+        self.assertIn("`Dev.Sample`", pass_md)
+        fail_md = sync.format_pr_comment(
+            {"cores_total": 2, "cores_found": 0},
+            [{"repo": "owner/bad", "release_tag": "v1.0.0", "release_url": "https://github.com/owner/bad/releases/tag/v1.0.0", "asset_name": "bad.zip", "warning": "bad core.json"}],
+            ["Strict check failed: no valid cores found for owner/bad"],
+            passed=False,
+        )
+        self.assertIn("Core Directory Check Failed", fail_md)
+        self.assertIn("**Cores found:** 2 (0 valid)", fail_md)
+        self.assertIn("bad core.json", fail_md)
 
     def test_build_site_smoke(self):
         cache = {

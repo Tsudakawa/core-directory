@@ -368,6 +368,7 @@ def inspect_zip_bytes(
     zip_bytes: bytes,
     *,
     allow_legacy: bool = False,
+    stats_out: dict[str, int] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Extract and validate cores from a zip archive.
 
@@ -420,9 +421,14 @@ def inspect_zip_bytes(
             candidates = [(p, d, f, l) for _, p, d, f, l in legacy_candidates]
         else:
             if legacy_candidates:
+                if stats_out is not None:
+                    stats_out["total"] = len(legacy_candidates)
                 sample = ", ".join(t[1] for t in legacy_candidates[:3])
                 warnings.append(f"ignored non-strict core.json path(s): {sample}")
             return [], warnings
+
+        if stats_out is not None:
+            stats_out["total"] = len(candidates)
 
         seen_ids: set[str] = set()
         for norm_path, core_dir, folder, layout in candidates:
@@ -548,6 +554,62 @@ def _sanitize_md_url(url: str) -> str:
     return url.strip().replace(" ", "%20").replace("(", "%28").replace(")", "%29")
 
 
+DOCS_PACKAGING_URL = "https://docs.gamebub.net/developing-cores/packaging/#core-directory"
+PR_COMMENT_MARKER = "<!-- core-directory-pr-check -->"
+
+
+def _estimate_cached_total_cores(asset: dict[str, Any]) -> int:
+    valid_count = len(asset.get("cores", []))
+    rejected = 0
+    for w in asset.get("warnings", []):
+        if w.startswith("ignored non-strict core.json path(s): "):
+            rejected += w.split(": ", 1)[1].count(",") + 1
+        elif ": " in w and not w.startswith(("skipped:", "corrupt zip")):
+            rejected += 1
+    return valid_count + rejected
+
+
+def _format_core_count_line(stats: dict[str, int]) -> str:
+    total = stats.get("cores_total", stats.get("cores_found", 0))
+    valid = stats.get("cores_found", 0)
+    return f"**Cores found:** {total} ({valid} valid)"
+
+
+def _format_warning_bullet(item: dict[str, Any]) -> str:
+    repo = item["repo"]
+    tag = item.get("release_tag") or ""
+    rel_url = _sanitize_md_url(item.get("release_url") or "")
+    asset = item.get("asset_name") or ""
+    warning = item.get("warning") or ""
+    rel_part = f"[{_md_code(tag)}]({rel_url})" if rel_url and tag else _md_code(tag)
+    parts = [p for p in (rel_part if tag else "", _md_code(asset) if asset else "") if p]
+    meta = f" ({' · '.join(parts)})" if parts else ""
+    return f"- **[`{repo}`](https://github.com/{repo})**{meta}: {_md_code(warning)}"
+
+
+def _format_valid_core_bullet(core: dict[str, Any], default_target: str = "gamebub_rev4") -> str:
+    core_id = core["id"]
+    name = core["name"]
+    version = core.get("version") or "—"
+    targets = core.get("targets") or []
+    targets_str = ", ".join(_md_code(t) for t in targets) if targets else "none"
+    target_note = ""
+    if default_target and default_target not in targets:
+        target_note = f" *(not in default site table — missing `{default_target}`)*"
+    repo = core["repo"]
+    tag = core.get("release_tag") or ""
+    rel_url = _sanitize_md_url(core.get("release_url") or "")
+    asset = core.get("asset_name") or ""
+    rel_part = f"[{_md_code(tag)}]({rel_url})" if rel_url and tag else _md_code(tag)
+    src_parts = [p for p in (rel_part if tag else "", _md_code(asset) if asset else "") if p]
+    src_meta = f" ({' · '.join(src_parts)})" if src_parts else ""
+    return (
+        f"- **{_md_code(core_id)}** — {name} ({_md_code(version)})"
+        f" · targets: {targets_str}{target_note}"
+        f" · from [{_md_code(repo)}](https://github.com/{repo}){src_meta}"
+    )
+
+
 def format_step_summary(
     stats: dict[str, int],
     warnings: list[dict[str, Any]],
@@ -556,11 +618,7 @@ def format_step_summary(
     lines = [
         "## Game Bub Core Sync",
         "",
-        f"- **Repos synced:** {stats['repos']}",
-        f"- **Assets downloaded:** {stats['assets_downloaded']}",
-        f"- **Assets cached:** {stats['assets_cached']}",
-        f"- **Core entries found:** {stats['cores_found']}",
-        f"- **Errors:** {stats['errors']}",
+        _format_core_count_line(stats),
         "",
     ]
 
@@ -572,30 +630,65 @@ def format_step_summary(
 
     lines.extend(["### Warnings (latest release per repo)", ""])
     if warnings:
-        lines.extend(
-            [
-                "| Repo | Release | Asset | Warning |",
-                "| --- | --- | --- | --- |",
-            ]
-        )
         for item in warnings:
-            repo = item["repo"]
-            tag = item.get("release_tag") or ""
-            rel_url = _sanitize_md_url(item.get("release_url") or "")
-            asset = item.get("asset_name") or ""
-            warning = item.get("warning") or ""
-            repo_md = f"[{_md_code(repo, escape_pipe=True)}](https://github.com/{repo})"
-            rel_md = (
-                f"[{_md_code(tag, escape_pipe=True)}]({rel_url})"
-                if rel_url and tag
-                else _md_code(tag, escape_pipe=True)
-            )
-            lines.append(
-                f"| {repo_md} | {rel_md} | {_md_code(asset, escape_pipe=True)} | {_md_code(warning, escape_pipe=True)} |"
-            )
+            lines.append(_format_warning_bullet(item))
     else:
         lines.append("_No warnings on latest releases._")
     lines.append("")
+    return "\n".join(lines)
+
+
+def format_pr_comment(
+    stats: dict[str, int],
+    warnings: list[dict[str, Any]],
+    errors: list[str] | None = None,
+    valid_cores: list[dict[str, Any]] | None = None,
+    *,
+    passed: bool,
+    run_url: str | None = None,
+) -> str:
+    if not passed:
+        heading = "### ❌ Core Directory Check Failed"
+    elif warnings:
+        heading = "### ⚠️ Core Directory Check Passed with Warnings"
+    else:
+        heading = "### ✅ Core Directory Check Passed"
+
+    lines = [
+        PR_COMMENT_MARKER,
+        heading,
+        "",
+        _format_core_count_line(stats),
+        "",
+    ]
+
+    if valid_cores:
+        lines.extend(["**Valid cores**", ""])
+        for c in valid_cores:
+            lines.append(_format_valid_core_bullet(c))
+        lines.append("")
+
+    if errors:
+        lines.extend(["**Errors**", ""])
+        for err in errors:
+            lines.append(f"- {_md_code(err)}")
+        lines.append("")
+
+    if warnings:
+        lines.extend(["**Warnings (latest release)**", ""])
+        for item in warnings:
+            lines.append(_format_warning_bullet(item))
+        lines.append("")
+
+    footer_links: list[str] = []
+    if not passed or warnings:
+        footer_links.append(f"See the [Core Directory packaging docs]({DOCS_PACKAGING_URL})")
+    if run_url:
+        footer_links.append(f"[Workflow run]({run_url})")
+    if footer_links:
+        lines.append(" · ".join(footer_links))
+        lines.append("")
+
     return "\n".join(lines)
 
 
@@ -620,12 +713,20 @@ def sync_repos(
     warnings_out: list[dict[str, Any]] | None = None,
     errors_out: list[str] | None = None,
     empty_repos_out: list[str] | None = None,
+    valid_cores_out: list[dict[str, Any]] | None = None,
 ) -> dict[str, int]:
     repos_cache: dict[str, Any] = cache["repos"]
     assets_cache: dict[str, Any] = cache["assets"]
     active_repo_ids: set[str] = set()
     active_asset_keys: set[str] = set()
-    stats = {"repos": 0, "assets_cached": 0, "assets_downloaded": 0, "cores_found": 0, "errors": 0}
+    stats = {
+        "repos": 0,
+        "assets_cached": 0,
+        "assets_downloaded": 0,
+        "cores_found": 0,
+        "cores_total": 0,
+        "errors": 0,
+    }
 
     for entry in repos:
         requested_repo = entry["repo"]
@@ -722,6 +823,23 @@ def sync_repos(
                             }
                         )
 
+                def record_valid_cores(asset_cores: list[dict[str, Any]]) -> None:
+                    if valid_cores_out is None:
+                        return
+                    for c in asset_cores:
+                        valid_cores_out.append(
+                            {
+                                "id": c["id"],
+                                "name": c["name"],
+                                "version": c.get("version"),
+                                "targets": c.get("targets", []),
+                                "repo": canonical_repo,
+                                "release_tag": tag,
+                                "release_url": release_url,
+                                "asset_name": asset_name,
+                            }
+                        )
+
                 existing = assets_cache.get(key)
                 if (
                     existing is not None
@@ -742,9 +860,11 @@ def sync_repos(
                     stats["assets_cached"] += 1
                     cores = existing.get("cores", [])
                     stats["cores_found"] += len(cores)
+                    stats["cores_total"] += _estimate_cached_total_cores(existing)
                     repo_cores_found += len(cores)
                     if cores:
                         release_found_core = True
+                        record_valid_cores(cores)
                     record_latest_warnings(existing.get("warnings", []))
                     continue
 
@@ -799,12 +919,19 @@ def sync_repos(
                     continue
 
                 asset_sha256 = hashlib.sha256(zip_bytes).hexdigest()
-                cores, warnings = inspect_zip_bytes(zip_bytes, allow_legacy=allow_legacy)
+                zip_stats: dict[str, int] = {}
+                cores, warnings = inspect_zip_bytes(
+                    zip_bytes,
+                    allow_legacy=allow_legacy,
+                    stats_out=zip_stats,
+                )
                 stats["assets_downloaded"] += 1
                 stats["cores_found"] += len(cores)
+                stats["cores_total"] += zip_stats.get("total", len(cores))
                 repo_cores_found += len(cores)
                 if cores:
                     release_found_core = True
+                    record_valid_cores(cores)
                 for w in warnings:
                     print(f"  [WARN] {w}", file=sys.stderr)
                 record_latest_warnings(warnings)
@@ -864,6 +991,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Exit non-zero if any synced repo errors or produces zero valid cores",
     )
+    parser.add_argument(
+        "--pr-comment",
+        type=Path,
+        help="Write a Markdown PR comment body to this path",
+    )
     args = parser.parse_args(argv)
 
     repos = load_repos(args.repos)
@@ -875,6 +1007,7 @@ def main(argv: list[str] | None = None) -> int:
     latest_warnings: list[dict[str, Any]] = []
     sync_errors: list[str] = []
     empty_repos: list[str] = []
+    valid_cores: list[dict[str, Any]] = []
     stats = sync_repos(
         repos,
         cache,
@@ -884,11 +1017,24 @@ def main(argv: list[str] | None = None) -> int:
         warnings_out=latest_warnings,
         errors_out=sync_errors,
         empty_repos_out=empty_repos,
+        valid_cores_out=valid_cores,
     )
 
     print(
         f"Sync complete: repos={stats['repos']} downloaded={stats['assets_downloaded']} "
-        f"cached={stats['assets_cached']} core_entries={stats['cores_found']} errors={stats['errors']}"
+        f"cached={stats['assets_cached']} core_entries={stats['cores_found']} "
+        f"cores_total={stats['cores_total']} errors={stats['errors']}"
+    )
+
+    if args.strict and empty_repos:
+        strict_err = f"Strict check failed: no valid cores found for {', '.join(empty_repos)}"
+        print(f"[ERROR] {strict_err}", file=sys.stderr)
+        sync_errors.append(strict_err)
+
+    passed = (
+        not (stats["errors"] > 0 or bool(empty_repos))
+        if args.strict
+        else not (stats["errors"] > 0 and stats["assets_downloaded"] == 0 and stats["assets_cached"] == 0)
     )
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -900,18 +1046,28 @@ def main(argv: list[str] | None = None) -> int:
             errors=sync_errors,
         )
 
+    if args.pr_comment:
+        server = os.environ.get("GITHUB_SERVER_URL")
+        repo_slug = os.environ.get("GITHUB_REPOSITORY")
+        run_id = os.environ.get("GITHUB_RUN_ID")
+        run_url = f"{server}/{repo_slug}/actions/runs/{run_id}" if (server and repo_slug and run_id) else None
+        args.pr_comment.parent.mkdir(parents=True, exist_ok=True)
+        args.pr_comment.write_text(
+            format_pr_comment(
+                stats=stats,
+                warnings=latest_warnings,
+                errors=sync_errors,
+                valid_cores=valid_cores,
+                passed=passed,
+                run_url=run_url,
+            ),
+            encoding="utf-8",
+        )
+
     if not args.dry_run:
         save_cache(cache, args.cache)
 
-    if args.strict:
-        if empty_repos:
-            print(
-                f"[ERROR] Strict check failed: no valid cores found for {', '.join(empty_repos)}",
-                file=sys.stderr,
-            )
-        return 1 if stats["errors"] > 0 or bool(empty_repos) else 0
-
-    return 1 if stats["errors"] > 0 and stats["assets_downloaded"] == 0 and stats["assets_cached"] == 0 else 0
+    return 0 if passed else 1
 
 
 if __name__ == "__main__":
