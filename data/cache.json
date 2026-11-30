@@ -516,41 +516,6 @@
       ],
       "asset_sha256": "370e9d964cae74feb2931a6a927b3028965cf4d45503dcc1a6877990a5dcfc64"
     },
-    "786095372": {
-      "repo_id": 1469188581,
-      "repo": "elipsitz/n64-gamebub",
-      "release_id": 456410337,
-      "release_tag": "v0.3.0",
-      "release_url": "https://github.com/elipsitz/n64-gamebub/releases/tag/v0.3.0",
-      "published_at": "2026-11-24T07:05:14Z",
-      "allow_legacy": false,
-      "asset_id": 786095372,
-      "asset_name": "elipsitz.N64-v0.3.0.zip",
-      "asset_size": 1177830,
-      "asset_sha256": "12bb901a0b66553c49d25ec285f0754e2193dad314b9f41f18e83f55edaacd51",
-      "asset_updated_at": "2026-11-24T07:05:00Z",
-      "download_url": "https://github.com/elipsitz/n64-gamebub/releases/download/v0.3.0/elipsitz.N64-v0.3.0.zip",
-      "scanned_at": "2026-11-24T07:47:46Z",
-      "cores": [
-        {
-          "id": "elipsitz.N64",
-          "name": "Nintendo 64 (MIRLO64)",
-          "author": "tortugaveloz, elipsitz",
-          "description": "Nintendo 64 core based on MIRLO64 v1.0",
-          "version": "0.3.0",
-          "release_date": "2026-11-23",
-          "url": "https://github.com/elipsitz/n64-game-bub",
-          "license": "Apache-2.0",
-          "min_firmware": "1.1.0-beta.5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "elipsitz.N64",
-          "zip_layout": "<id>"
-        }
-      ],
-      "warnings": []
-    },
     "788641850": {
       "repo_id": 1447749838,
       "repo": "apolkosnik/3DO_GameBub",
@@ -1053,6 +1018,76 @@
           ],
           "core_path": "cores/Toadym.SegaSys1",
           "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "811356921": {
+      "repo_id": 1448776107,
+      "repo": "Tsudakawa/Tecmo-Arcade-Classics-Game-bub-core-",
+      "release_id": 462970946,
+      "release_tag": "1.0.1",
+      "release_url": "https://github.com/Tsudakawa/Tecmo-Arcade-Classics-Game-bub-core-/releases/tag/1.0.1",
+      "published_at": "2026-11-30T05:59:26Z",
+      "allow_legacy": false,
+      "asset_id": 811356921,
+      "asset_name": "gamebub.zip",
+      "asset_size": 450238,
+      "asset_sha256": "854128f9e2ac00fd79204c475f609424384eca2c595fb183f09cb6bc12142dad",
+      "asset_updated_at": "2026-11-30T05:58:54Z",
+      "download_url": "https://github.com/Tsudakawa/Tecmo-Arcade-Classics-Game-bub-core-/releases/download/1.0.1/gamebub.zip",
+      "scanned_at": "2026-11-30T11:53:02Z",
+      "cores": [
+        {
+          "id": "Toadym.Tecmo",
+          "name": "Tecmo Arcade",
+          "author": "MiSTer / Toady M",
+          "description": null,
+          "version": "0.1.1",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta.4",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/Toadym.Tecmo",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "811448099": {
+      "repo_id": 1469188581,
+      "repo": "elipsitz/n64-gamebub",
+      "release_id": 456410337,
+      "release_tag": "v0.3.0",
+      "release_url": "https://github.com/elipsitz/n64-gamebub/releases/tag/v0.3.0",
+      "published_at": "2026-11-24T07:05:14Z",
+      "allow_legacy": false,
+      "asset_id": 811448099,
+      "asset_name": "elipsitz.N64-v0.3.0.zip",
+      "asset_size": 1177821,
+      "asset_sha256": "000d4751fb0e167cda5cf797bc7516a062f730d8b1e527897eb2d529f8b894ec",
+      "asset_updated_at": "2026-11-30T06:30:18Z",
+      "download_url": "https://github.com/elipsitz/n64-gamebub/releases/download/v0.3.0/elipsitz.N64-v0.3.0.zip",
+      "scanned_at": "2026-11-30T11:52:57Z",
+      "cores": [
+        {
+          "id": "elipsitz.N64",
+          "name": "Nintendo 64",
+          "author": "tortugaveloz, elipsitz",
+          "description": "Nintendo 64 core based on MIRLO64 v1.0",
+          "version": "0.3.0",
+          "release_date": "2026-11-23",
+          "url": "https://github.com/elipsitz/n64-game-bub",
+          "license": "Apache-2.0",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "elipsitz.N64",
+          "zip_layout": "<id>"
         }
       ],
       "warnings": []
