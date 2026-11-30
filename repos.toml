@@ -71,6 +71,9 @@ repo = "Tsudakawa/Sega-System-1-game-bub-core-"
 repo = "Tsudakawa/Tecmo-Arcade-Classics-Game-bub-core-"
 
 [[repos]]
+repo = "Tsudakawa/WonderSwan-WonderSwan-Color-game-bub-core-"
+
+[[repos]]
 repo = "Wenwald/gamebub-2600"
 
 [[repos]]
