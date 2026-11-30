@@ -78,3 +78,6 @@ repo = "yankaihero/gamebub-cps1"
 
 [[repos]]
 repo = "yankaihero/gamebub-cps15"
+
+[[repos]]
+repo = "yankaihero/gamebub-cps2"
