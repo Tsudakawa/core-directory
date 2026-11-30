@@ -75,3 +75,6 @@ repo = "Wenwald/gamebub-2600"
 
 [[repos]]
 repo = "yankaihero/gamebub-cps1"
+
+[[repos]]
+repo = "yankaihero/gamebub-cps15"
