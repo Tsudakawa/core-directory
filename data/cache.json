@@ -116,6 +116,11 @@
       "repo_id": 1477232806,
       "repo": "yankaihero/gamebub-cps15",
       "requested_repo": "yankaihero/gamebub-cps15"
+    },
+    "1477779491": {
+      "repo_id": 1477779491,
+      "repo": "yankaihero/gamebub-cps2",
+      "requested_repo": "yankaihero/gamebub-cps2"
     }
   },
   "assets": {
@@ -1087,6 +1092,41 @@
             "gamebub_rev4"
           ],
           "core_path": "elipsitz.N64",
+          "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "812469066": {
+      "repo_id": 1477779491,
+      "repo": "yankaihero/gamebub-cps2",
+      "release_id": 463299546,
+      "release_tag": "v1.0.0",
+      "release_url": "https://github.com/yankaihero/gamebub-cps2/releases/tag/v1.0.0",
+      "published_at": "2026-11-30T11:49:33Z",
+      "allow_legacy": false,
+      "asset_id": 812469066,
+      "asset_name": "yank.CPS2_gamebub_rev4.zip",
+      "asset_size": 450637,
+      "asset_sha256": "a0617af9351b051ad2c8ba354bcb0c590a4acfb593674ed2542431f475f01050",
+      "asset_updated_at": "2026-11-30T11:49:31Z",
+      "download_url": "https://github.com/yankaihero/gamebub-cps2/releases/download/v1.0.0/yank.CPS2_gamebub_rev4.zip",
+      "scanned_at": "2026-11-30T12:34:05Z",
+      "cores": [
+        {
+          "id": "yank.CPS2",
+          "name": "Capcom CPS-2",
+          "author": "Jotego, yank",
+          "description": null,
+          "version": "1.0.0",
+          "release_date": "2026-11-30",
+          "url": "https://github.com/yankaihero/gamebub-cps2",
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta4",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "yank.CPS2",
           "zip_layout": "<id>"
         }
       ],
