@@ -1021,6 +1021,41 @@
         }
       ],
       "warnings": []
+    },
+    "811129420": {
+      "repo_id": 1440260135,
+      "repo": "Tsudakawa/Sega-System-1-game-bub-core-",
+      "release_id": 462919613,
+      "release_tag": "1.0.1",
+      "release_url": "https://github.com/Tsudakawa/Sega-System-1-game-bub-core-/releases/tag/1.0.1",
+      "published_at": "2026-11-30T04:37:15Z",
+      "allow_legacy": false,
+      "asset_id": 811129420,
+      "asset_name": "gamebub.zip",
+      "asset_size": 4283824,
+      "asset_sha256": "4be4b861fb93daa154484bfa8e98d7c642e9df2e4ad30a516035d7dc9a124d26",
+      "asset_updated_at": "2026-11-30T04:35:01Z",
+      "download_url": "https://github.com/Tsudakawa/Sega-System-1-game-bub-core-/releases/download/1.0.1/gamebub.zip",
+      "scanned_at": "2026-11-30T05:36:01Z",
+      "cores": [
+        {
+          "id": "Toadym.SegaSys1",
+          "name": "Sega System 1",
+          "author": "MiSTer / Toady M",
+          "description": null,
+          "version": "0.1.0",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-3.0",
+          "min_firmware": "1.1.0-beta.4",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/Toadym.SegaSys1",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
     }
   }
 }
