@@ -82,17 +82,31 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+REPOS_TOML_HEADER = (
+    "# Curated list of community-developed Game Bub core repositories.\n"
+    "# Add new entries in alphabetical order by repository name.\n"
+)
+
+
 def load_repos(path: Path = REPOS_PATH) -> list[dict[str, Any]]:
     with path.open("rb") as f:
         data = tomllib.load(f)
     if not isinstance(data, dict) or not isinstance(data.get("repos"), list):
         raise ValueError(f"{path}: expected top-level table with 'repos' array")
+    unknown_top = sorted(set(data.keys()) - {"repos"})
+    if unknown_top:
+        raise ValueError(f"{path}: unknown top-level key(s): {', '.join(repr(k) for k in unknown_top)}")
 
     seen: set[str] = set()
     entries: list[dict[str, Any]] = []
     for idx, entry in enumerate(data["repos"]):
         if not isinstance(entry, dict) or not isinstance(entry.get("repo"), str):
             raise ValueError(f"{path}: repos[{idx}] must be an object with string 'repo'")
+        unknown_keys = sorted(set(entry.keys()) - {"repo", "assets"})
+        if unknown_keys:
+            raise ValueError(
+                f"{path}: repos[{idx}] unknown key(s): {', '.join(repr(k) for k in unknown_keys)}"
+            )
         repo = entry["repo"].strip()
         if not REPO_RE.match(repo):
             raise ValueError(f"{path}: repos[{idx}] invalid repo name {repo!r}")
@@ -118,6 +132,41 @@ def load_repos(path: Path = REPOS_PATH) -> list[dict[str, Any]]:
             }
         )
     return entries
+
+
+def format_repos_toml(entries: list[dict[str, Any]]) -> str:
+    sorted_entries = sorted(entries, key=lambda e: e["repo"].lower())
+    blocks: list[str] = []
+    for entry in sorted_entries:
+        lines = ["[[repos]]", f'repo = "{entry["repo"]}"']
+        assets = entry.get("assets")
+        if assets is not None:
+            lines.append("assets = [")
+            for pattern in assets:
+                lit = f"'{pattern}'" if "'" not in pattern else json.dumps(pattern)
+                lines.append(f"  {lit},")
+            lines.append("]")
+        blocks.append("\n".join(lines))
+    return REPOS_TOML_HEADER + "\n" + "\n\n".join(blocks) + "\n"
+
+
+def check_repos_format(path: Path = REPOS_PATH) -> list[str]:
+    entries = load_repos(path)
+    errors: list[str] = []
+    keys = [e["repo"].lower() for e in entries]
+    sorted_entries = sorted(entries, key=lambda e: e["repo"].lower())
+    if keys != [e["repo"].lower() for e in sorted_entries]:
+        for cur, exp in zip(entries, sorted_entries):
+            if cur["repo"].lower() != exp["repo"].lower():
+                errors.append(
+                    f"repos.toml is not sorted alphabetically (found {cur['repo']!r} where {exp['repo']!r} should be; run python3 scripts/sync.py --format-repos)"
+                )
+                break
+    elif path.read_text(encoding="utf-8") != format_repos_toml(entries):
+        errors.append(
+            "repos.toml formatting does not match canonical style (run python3 scripts/sync.py --format-repos)"
+        )
+    return errors
 
 
 def empty_cache() -> dict[str, Any]:
@@ -996,7 +1045,29 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="Write a Markdown PR comment body to this path",
     )
+    parser.add_argument(
+        "--check-repos",
+        action="store_true",
+        help="Validate repos.toml syntax, alphabetical order, and formatting and exit",
+    )
+    parser.add_argument(
+        "--format-repos",
+        action="store_true",
+        help="Sort and format repos.toml in-place and exit",
+    )
     args = parser.parse_args(argv)
+
+    if args.format_repos:
+        entries = load_repos(args.repos)
+        args.repos.write_text(format_repos_toml(entries), encoding="utf-8")
+        print(f"Formatted {args.repos} ({len(entries)} repos).")
+        return 0
+
+    if args.check_repos:
+        fmt_errors = check_repos_format(args.repos)
+        for err in fmt_errors:
+            print(f"[ERROR] {err}", file=sys.stderr)
+        return 1 if fmt_errors else 0
 
     repos = load_repos(args.repos)
     cache = load_cache(args.cache)

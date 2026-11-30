@@ -50,6 +50,16 @@ class TestCoreDirectory(unittest.TestCase):
     def test_repos_toml_is_valid(self):
         entries = sync.load_repos(ROOT / "repos.toml")
         self.assertGreaterEqual(len(entries), 15)
+        self.assertEqual(sync.check_repos_format(ROOT / "repos.toml"), [])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "repos.toml"
+            p.write_text('[[repos]]\nrepo = "b/repo"\n[[repos]]\nrepo = "a/repo"\n', encoding="utf-8")
+            errs = sync.check_repos_format(p)
+            self.assertEqual(len(errs), 1)
+            self.assertIn("not sorted alphabetically", errs[0])
+            p.write_text(sync.format_repos_toml(sync.load_repos(p)), encoding="utf-8")
+            self.assertEqual(sync.check_repos_format(p), [])
 
     def test_zip_validation_rules(self):
         # Valid strict layout (including untrimmed target and ignored __MACOSX noise)

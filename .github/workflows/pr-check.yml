@@ -62,9 +62,13 @@ jobs:
               pre_errors.append("Static site build failed.")
 
           changed = []
+          format_errors = []
           exit_code = 0
           try:
               new_entries = sync.load_repos(Path("repos.toml"))
+              format_errors = sync.check_repos_format(Path("repos.toml"))
+              for ferr in format_errors:
+                  print(f"[ERROR] {ferr}", file=sys.stderr)
               base_ref = os.environ.get("BASE_REF") or "main"
               base_raw = subprocess.check_output(
                   ["git", "show", f"origin/{base_ref}:repos.toml"], text=True
@@ -98,6 +102,10 @@ jobs:
                   encoding="utf-8",
               )
 
+          if format_errors:
+              # Do not duplicate generic unit-test failure when repos.toml formatting is the cause
+              pre_errors = [e for e in pre_errors if e != "Unit tests failed."] + format_errors
+
           if exit_code == 0 and changed:
               cmd = [
                   sys.executable,
@@ -112,12 +120,19 @@ jobs:
               exit_code = subprocess.run(cmd).returncode
               if pre_errors and body_path.exists():
                   existing = body_path.read_text(encoding="utf-8")
-                  extra = "\n".join(f"- `{e}`" for e in pre_errors)
-                  body_path.write_text(
-                      existing.replace("Check Passed", "Check Failed") + f"\n**Other checks**\n\n{extra}\n",
-                      encoding="utf-8",
+                  existing = (
+                      existing.replace("### ✅ Core Directory Check Passed", "### ❌ Core Directory Check Failed")
+                      .replace("### ⚠️ Core Directory Check Passed with Warnings", "### ❌ Core Directory Check Failed")
                   )
+                  extra = "\n".join(f"- {sync._md_code(e)}" for e in pre_errors)
+                  if "**Errors**\n\n" in existing:
+                      existing = existing.replace("**Errors**\n\n", f"**Errors**\n\n{extra}\n", 1)
+                  else:
+                      existing += f"\n**Errors**\n\n{extra}\n"
+                  body_path.write_text(existing, encoding="utf-8")
+                  exit_code = 1
           elif exit_code == 0 and pre_errors:
+              exit_code = 1
               body_path.write_text(
                   sync.format_pr_comment(
                       stats={"cores_total": 0, "cores_found": 0},
