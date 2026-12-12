@@ -65,6 +65,9 @@ assets = [
 repo = "HRuivo/core-chip8"
 
 [[repos]]
+repo = "maturin44/Gamebub-MegaDrive-Core"
+
+[[repos]]
 repo = "neutralinsomniac/gamebub"
 
 [[repos]]
