@@ -161,6 +161,11 @@
       "repo_id": 1490604309,
       "repo": "Tsudakawa/Taito-Aska-Arcade-Mister-Core-for-Game-Bub",
       "requested_repo": "Tsudakawa/Taito-Aska-Arcade-Mister-Core-for-Game-Bub"
+    },
+    "1493222339": {
+      "repo_id": 1493222339,
+      "repo": "maturin44/Gamebub-MegaDrive-Core",
+      "requested_repo": "maturin44/Gamebub-MegaDrive-Core"
     }
   },
   "assets": {
@@ -486,41 +491,6 @@
             "gamebub_rev4"
           ],
           "core_path": "cores/Retro-Bub.Lynx",
-          "zip_layout": "cores/<id>"
-        }
-      ],
-      "warnings": []
-    },
-    "792186613": {
-      "repo_id": 1426467873,
-      "repo": "florin-byte/gamebub-gg",
-      "release_id": 458336080,
-      "release_tag": "v0.5.4",
-      "release_url": "https://github.com/florin-byte/gamebub-gg/releases/tag/v0.5.4",
-      "published_at": "2026-11-25T16:09:49Z",
-      "allow_legacy": false,
-      "asset_id": 792186613,
-      "asset_name": "gamegear-rev4-2026-11-25.zip",
-      "asset_size": 1183351,
-      "asset_sha256": "96e4a771c34ee864a9f622980e6b2d742befa9273ad4c68f0365f6cd859f24f5",
-      "asset_updated_at": "2026-11-25T16:07:11Z",
-      "download_url": "https://github.com/florin-byte/gamebub-gg/releases/download/v0.5.4/gamegear-rev4-2026-11-25.zip",
-      "scanned_at": "2026-11-25T21:44:17Z",
-      "cores": [
-        {
-          "id": "Retro-Bub.GG",
-          "name": "Game Gear",
-          "author": "MiSTer, Florin",
-          "description": "MiSTer Game Gear port with save states, Z80 Turbo, Extended Resolution, Integer and Nearest scaling, and Game Gear / Master System colors",
-          "version": "0.5.4",
-          "release_date": "2026-11-25",
-          "url": null,
-          "license": "GPL-3.0-only",
-          "min_firmware": "1.0.3",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "cores/Retro-Bub.GG",
           "zip_layout": "cores/<id>"
         }
       ],
@@ -1197,41 +1167,6 @@
         "yank.CPS2/core.json: unknown metadata key(s): 'min_firmware' (min_firmware belongs at the top level)"
       ]
     },
-    "828638412": {
-      "repo_id": 1472209201,
-      "repo": "florin-byte/gamebub-saturn",
-      "release_id": 468223103,
-      "release_tag": "v0.4.1",
-      "release_url": "https://github.com/florin-byte/gamebub-saturn/releases/tag/v0.4.1",
-      "published_at": "2026-12-03T19:14:04Z",
-      "allow_legacy": false,
-      "asset_id": 828638412,
-      "asset_name": "saturn-rev4-2026-12-03.zip",
-      "asset_size": 1703963,
-      "asset_sha256": "3d2ff15d891debc3d8d02e0df1139de9f74b4965282d3448371390d97d6ecb0d",
-      "asset_updated_at": "2026-12-03T19:13:59Z",
-      "download_url": "https://github.com/florin-byte/gamebub-saturn/releases/download/v0.4.1/saturn-rev4-2026-12-03.zip",
-      "scanned_at": "2026-12-04T09:45:10Z",
-      "cores": [
-        {
-          "id": "Retro-Bub.Saturn",
-          "name": "Sega Saturn",
-          "author": "MiSTer, Florin",
-          "description": "MiSTer Sega Saturn port for rev4: CD games from one bin with its cue, audio tracks, backup memory saves",
-          "version": "0.4.1",
-          "release_date": "2026-12-03",
-          "url": null,
-          "license": null,
-          "min_firmware": "1.0.3",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "cores/Retro-Bub.Saturn",
-          "zip_layout": "cores/<id>"
-        }
-      ],
-      "warnings": []
-    },
     "830106040": {
       "repo_id": 1478762434,
       "repo": "yankaihero/gamebub-mvs",
@@ -1357,111 +1292,6 @@
       ],
       "warnings": []
     },
-    "863662910": {
-      "repo_id": 1354828824,
-      "repo": "neutralinsomniac/gamebub",
-      "release_id": 477664346,
-      "release_tag": "0.2.5",
-      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.5",
-      "published_at": "2026-12-11T04:13:36Z",
-      "allow_legacy": false,
-      "asset_id": 863662910,
-      "asset_name": "jeremy.NES-0.2.5.zip",
-      "asset_size": 1182331,
-      "asset_sha256": "9ec0b1ca44e0350ad73aea251a7b0d43cd6439d94a47a4a08420df958b949129",
-      "asset_updated_at": "2026-12-11T04:13:36Z",
-      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.5/jeremy.NES-0.2.5.zip",
-      "scanned_at": "2026-12-11T19:40:05Z",
-      "cores": [
-        {
-          "id": "jeremy.NES",
-          "name": "Nintendo (NES)",
-          "author": "jeremy",
-          "description": "MiSTer NES port with iNES/NES 2.0, FDS, NSF, expansion audio, save states, CRT filter, and dock multiplayer",
-          "version": "0.2.5",
-          "release_date": null,
-          "url": null,
-          "license": "GPL-3.0-or-later",
-          "min_firmware": "1.1.0-beta.5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "jeremy.NES",
-          "zip_layout": "<id>"
-        }
-      ],
-      "warnings": []
-    },
-    "863662914": {
-      "repo_id": 1354828824,
-      "repo": "neutralinsomniac/gamebub",
-      "release_id": 477664346,
-      "release_tag": "0.2.5",
-      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.5",
-      "published_at": "2026-12-11T04:13:36Z",
-      "allow_legacy": false,
-      "asset_id": 863662914,
-      "asset_name": "jeremy.PSX-0.2.5.zip",
-      "asset_size": 1453956,
-      "asset_sha256": "1d6b3499d0c202069d2c3c044037ca6e24486cd1a0eaba0c57dec651430502bc",
-      "asset_updated_at": "2026-12-11T04:13:36Z",
-      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.5/jeremy.PSX-0.2.5.zip",
-      "scanned_at": "2026-12-11T19:40:05Z",
-      "cores": [
-        {
-          "id": "jeremy.PSX",
-          "name": "PlayStation",
-          "author": "jeremy",
-          "description": "MiSTer PlayStation port with on-demand disc streaming, memory cards, save states, CRT filter, and dock support",
-          "version": "0.2.5",
-          "release_date": null,
-          "url": null,
-          "license": "GPL-2.0-only",
-          "min_firmware": "1.1.0-beta.5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "jeremy.PSX",
-          "zip_layout": "<id>"
-        }
-      ],
-      "warnings": []
-    },
-    "863662917": {
-      "repo_id": 1354828824,
-      "repo": "neutralinsomniac/gamebub",
-      "release_id": 477664346,
-      "release_tag": "0.2.5",
-      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.5",
-      "published_at": "2026-12-11T04:13:36Z",
-      "allow_legacy": false,
-      "asset_id": 863662917,
-      "asset_name": "jeremy.SNES-0.2.5.zip",
-      "asset_size": 1516570,
-      "asset_sha256": "b7bd28a302693712113b3eb3af3d0ddb43a190daf19e8fb453ed9779182b2ab1",
-      "asset_updated_at": "2026-12-11T04:13:36Z",
-      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.5/jeremy.SNES-0.2.5.zip",
-      "scanned_at": "2026-12-11T19:40:06Z",
-      "cores": [
-        {
-          "id": "jeremy.SNES",
-          "name": "Super Nintendo",
-          "author": "jeremy",
-          "description": "MiSTer SNES port with Super FX, SA-1, CX4, DSP-1/2/3/4, S-DD1, save states, and CRT filter",
-          "version": "0.2.5",
-          "release_date": null,
-          "url": null,
-          "license": "GPL-3.0-or-later",
-          "min_firmware": "1.1.0-beta.5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "jeremy.SNES",
-          "zip_layout": "<id>"
-        }
-      ],
-      "warnings": []
-    },
     "868446256": {
       "repo_id": 1402338035,
       "repo": "danifunker/MacLC_GameBub",
@@ -1492,6 +1322,216 @@
             "gamebub_rev4"
           ],
           "core_path": "cores/danifunker.MacLC",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "868884814": {
+      "repo_id": 1493222339,
+      "repo": "maturin44/Gamebub-MegaDrive-Core",
+      "release_id": 479216342,
+      "release_tag": "v0.1.0",
+      "release_url": "https://github.com/maturin44/Gamebub-MegaDrive-Core/releases/tag/v0.1.0",
+      "published_at": "2026-12-12T06:17:16Z",
+      "allow_legacy": false,
+      "asset_id": 868884814,
+      "asset_name": "Maturin44.MegaDrive-rev4.zip",
+      "asset_size": 667457,
+      "asset_sha256": "15e8602312a1f7c777102a9454d2619fd17f33d61b8c2424804234f020388f61",
+      "asset_updated_at": "2026-12-12T06:17:15Z",
+      "download_url": "https://github.com/maturin44/Gamebub-MegaDrive-Core/releases/download/v0.1.0/Maturin44.MegaDrive-rev4.zip",
+      "scanned_at": "2026-12-12T20:36:20Z",
+      "cores": [
+        {
+          "id": "Maturin44.MegaDrive",
+          "name": "Sega Mega Drive",
+          "author": "Maturin44",
+          "description": null,
+          "version": "0.1.0",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/Maturin44.MegaDrive",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "871134694": {
+      "repo_id": 1354828824,
+      "repo": "neutralinsomniac/gamebub",
+      "release_id": 479691168,
+      "release_tag": "0.2.6",
+      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.6",
+      "published_at": "2026-12-12T17:45:47Z",
+      "allow_legacy": false,
+      "asset_id": 871134694,
+      "asset_name": "jeremy.NES-0.2.6.zip",
+      "asset_size": 1182331,
+      "asset_sha256": "21dd40dd106a632f90e03cad09bf727458ec238d0875dcd19803d56ea01d63f3",
+      "asset_updated_at": "2026-12-12T17:45:46Z",
+      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.6/jeremy.NES-0.2.6.zip",
+      "scanned_at": "2026-12-12T20:36:21Z",
+      "cores": [
+        {
+          "id": "jeremy.NES",
+          "name": "Nintendo (NES)",
+          "author": "jeremy",
+          "description": "MiSTer NES port with iNES/NES 2.0, FDS, NSF, expansion audio, save states, CRT filter, and dock multiplayer",
+          "version": "0.2.6",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "jeremy.NES",
+          "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "871134698": {
+      "repo_id": 1354828824,
+      "repo": "neutralinsomniac/gamebub",
+      "release_id": 479691168,
+      "release_tag": "0.2.6",
+      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.6",
+      "published_at": "2026-12-12T17:45:47Z",
+      "allow_legacy": false,
+      "asset_id": 871134698,
+      "asset_name": "jeremy.PSX-0.2.6.zip",
+      "asset_size": 1453956,
+      "asset_sha256": "fd32c3c90aafd2d833cb7010b59865c8ce6cbaf1c8ea99f2baf25a4d66d9e20c",
+      "asset_updated_at": "2026-12-12T17:45:46Z",
+      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.6/jeremy.PSX-0.2.6.zip",
+      "scanned_at": "2026-12-12T20:36:22Z",
+      "cores": [
+        {
+          "id": "jeremy.PSX",
+          "name": "PlayStation",
+          "author": "jeremy",
+          "description": "MiSTer PlayStation port with on-demand disc streaming, memory cards, save states, CRT filter, and dock support",
+          "version": "0.2.6",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-2.0-only",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "jeremy.PSX",
+          "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "871134700": {
+      "repo_id": 1354828824,
+      "repo": "neutralinsomniac/gamebub",
+      "release_id": 479691168,
+      "release_tag": "0.2.6",
+      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.6",
+      "published_at": "2026-12-12T17:45:47Z",
+      "allow_legacy": false,
+      "asset_id": 871134700,
+      "asset_name": "jeremy.SNES-0.2.6.zip",
+      "asset_size": 1516571,
+      "asset_sha256": "834f0ae6ea3f2e633a99808c30bfbecccfefbb3f635d7d74ad70c506743e8e10",
+      "asset_updated_at": "2026-12-12T17:45:46Z",
+      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.6/jeremy.SNES-0.2.6.zip",
+      "scanned_at": "2026-12-12T20:36:22Z",
+      "cores": [
+        {
+          "id": "jeremy.SNES",
+          "name": "Super Nintendo",
+          "author": "jeremy",
+          "description": "MiSTer SNES port with Super FX, SA-1, CX4, DSP-1/2/3/4, S-DD1, save states, and CRT filter",
+          "version": "0.2.6",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "jeremy.SNES",
+          "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "871490817": {
+      "repo_id": 1426467873,
+      "repo": "florin-byte/gamebub-gg",
+      "release_id": 479769199,
+      "release_tag": "v0.5.5",
+      "release_url": "https://github.com/florin-byte/gamebub-gg/releases/tag/v0.5.5",
+      "published_at": "2026-12-12T19:32:13Z",
+      "allow_legacy": false,
+      "asset_id": 871490817,
+      "asset_name": "gamegear-rev4-2026-12-12.zip",
+      "asset_size": 1204119,
+      "asset_sha256": "d91aabd1e2ce7da47010f3b2291a9bae9f650fa5dffd5e6748dc4afb18749a4b",
+      "asset_updated_at": "2026-12-12T19:32:10Z",
+      "download_url": "https://github.com/florin-byte/gamebub-gg/releases/download/v0.5.5/gamegear-rev4-2026-12-12.zip",
+      "scanned_at": "2026-12-12T20:36:16Z",
+      "cores": [
+        {
+          "id": "Retro-Bub.GG",
+          "name": "Game Gear",
+          "author": "MiSTer, Florin",
+          "description": "MiSTer Game Gear port with save states, Z80 Turbo, Extended Resolution, Integer and Nearest scaling, and Game Gear / Master System colors",
+          "version": "0.5.5",
+          "release_date": "2026-12-12",
+          "url": null,
+          "license": "GPL-3.0-only",
+          "min_firmware": "1.0.3",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/Retro-Bub.GG",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "871516632": {
+      "repo_id": 1472209201,
+      "repo": "florin-byte/gamebub-saturn",
+      "release_id": 479775883,
+      "release_tag": "v0.5.0",
+      "release_url": "https://github.com/florin-byte/gamebub-saturn/releases/tag/v0.5.0",
+      "published_at": "2026-12-12T19:40:02Z",
+      "allow_legacy": false,
+      "asset_id": 871516632,
+      "asset_name": "saturn-rev4-2026-12-12.zip",
+      "asset_size": 1741861,
+      "asset_sha256": "a5232449697d51767299c6586c163e9d7fe21d755f015b427e700237faccf2aa",
+      "asset_updated_at": "2026-12-12T19:39:57Z",
+      "download_url": "https://github.com/florin-byte/gamebub-saturn/releases/download/v0.5.0/saturn-rev4-2026-12-12.zip",
+      "scanned_at": "2026-12-12T20:36:18Z",
+      "cores": [
+        {
+          "id": "Retro-Bub.Saturn",
+          "name": "Sega Saturn",
+          "author": "MiSTer, Florin",
+          "description": "MiSTer Sega Saturn port for rev4: CD games from one bin with its cue, audio tracks, backup memory saves",
+          "version": "0.5.0",
+          "release_date": "2026-12-12",
+          "url": null,
+          "license": null,
+          "min_firmware": "1.0.3",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/Retro-Bub.Saturn",
           "zip_layout": "cores/<id>"
         }
       ],
