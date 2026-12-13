@@ -162,6 +162,11 @@
       "repo": "Tsudakawa/Taito-Aska-Arcade-Mister-Core-for-Game-Bub",
       "requested_repo": "Tsudakawa/Taito-Aska-Arcade-Mister-Core-for-Game-Bub"
     },
+    "1491773751": {
+      "repo_id": 1491773751,
+      "repo": "soiaf/WavPack-FPGA",
+      "requested_repo": "soiaf/WavPack-FPGA"
+    },
     "1493222339": {
       "repo_id": 1493222339,
       "repo": "maturin44/Gamebub-MegaDrive-Core",
@@ -1532,6 +1537,41 @@
             "gamebub_rev4"
           ],
           "core_path": "jeremy.NES",
+          "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "874598404": {
+      "repo_id": 1491773751,
+      "repo": "soiaf/WavPack-FPGA",
+      "release_id": 477261672,
+      "release_tag": "v1.0.0",
+      "release_url": "https://github.com/soiaf/WavPack-FPGA/releases/tag/v1.0.0",
+      "published_at": "2026-12-10T20:13:44Z",
+      "allow_legacy": false,
+      "asset_id": 874598404,
+      "asset_name": "soiaf.WavPack.zip",
+      "asset_size": 1347966,
+      "asset_sha256": "cc3e417c6459dc4ae804f01890b9bde6695a0d382e1a7f755edc1c3b5f728b5a",
+      "asset_updated_at": "2026-12-13T12:48:30Z",
+      "download_url": "https://github.com/soiaf/WavPack-FPGA/releases/download/v1.0.0/soiaf.WavPack.zip",
+      "scanned_at": "2026-12-13T15:20:18Z",
+      "cores": [
+        {
+          "id": "soiaf.WavPack",
+          "name": "WavPack Player",
+          "author": "Peter McQuillan",
+          "description": "Plays WavPack music (lossless, hybrid with .wvc, DSD up to DSD256, gapless, with covers) from a pack made on a PC with mkwvpak, on the project's release page.",
+          "version": "1.0.0",
+          "release_date": null,
+          "url": "https://github.com/soiaf/WavPack-FPGA/blob/main/gamebub/pack/README.md",
+          "license": "CERN-OHL-W-2.0",
+          "min_firmware": "1.1.0",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "soiaf.WavPack",
           "zip_layout": "<id>"
         }
       ],
