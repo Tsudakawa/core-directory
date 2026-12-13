@@ -71,6 +71,12 @@ repo = "maturin44/Gamebub-MegaDrive-Core"
 repo = "neutralinsomniac/gamebub"
 
 [[repos]]
+repo = "soiaf/WavPack-FPGA"
+assets = [
+  '^soiaf\.WavPack\.zip$',
+]
+
+[[repos]]
 repo = "Tsudakawa/PcEngine-TG-16-Mister-port-for-Game-Bub"
 
 [[repos]]
