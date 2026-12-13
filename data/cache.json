@@ -501,57 +501,6 @@
       ],
       "warnings": []
     },
-    "801910324": {
-      "repo_id": 1457307580,
-      "repo": "apolkosnik/Minimig_GameBub",
-      "release_id": 461026858,
-      "release_tag": "v0.11.0",
-      "release_url": "https://github.com/apolkosnik/Minimig_GameBub/releases/tag/v0.11.0",
-      "published_at": "2026-11-27T20:15:44Z",
-      "allow_legacy": false,
-      "asset_id": 801910324,
-      "asset_name": "gamebub-minimig-v0.11.0-b59d478.zip",
-      "asset_size": 6016350,
-      "asset_sha256": "eb9526629d9fff391d6f519da67f04e0bbbb37e5a22189ff5774fc2a6e466d4b",
-      "asset_updated_at": "2026-11-27T20:15:42Z",
-      "download_url": "https://github.com/apolkosnik/Minimig_GameBub/releases/download/v0.11.0/gamebub-minimig-v0.11.0-b59d478.zip",
-      "scanned_at": "2026-11-27T23:28:44Z",
-      "cores": [
-        {
-          "id": "apolkosnik.Minimig",
-          "name": "Minimig (Amiga)",
-          "author": "Minimig team, apolkosnik",
-          "description": null,
-          "version": "0.11.0",
-          "release_date": "2026-11-27",
-          "url": "https://github.com/apolkosnik/Minimig_GameBub",
-          "license": "GPL-3.0-or-later",
-          "min_firmware": "1.1.0-beta5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "cores/apolkosnik.Minimig",
-          "zip_layout": "cores/<id>"
-        },
-        {
-          "id": "apolkosnik.Minimig040",
-          "name": "Minimig (Amiga, 68040)",
-          "author": "Minimig team, apolkosnik",
-          "description": null,
-          "version": "0.5.0",
-          "release_date": "2026-11-27",
-          "url": "https://github.com/apolkosnik/Minimig_GameBub",
-          "license": "GPL-3.0-or-later",
-          "min_firmware": "1.1.0-beta5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "cores/apolkosnik.Minimig040",
-          "zip_layout": "cores/<id>"
-        }
-      ],
-      "warnings": []
-    },
     "803263692": {
       "repo_id": 1417916380,
       "repo": "alanswx/ColecoVision_GameBub",
@@ -1573,6 +1522,57 @@
           ],
           "core_path": "soiaf.WavPack",
           "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "875316883": {
+      "repo_id": 1457307580,
+      "repo": "apolkosnik/Minimig_GameBub",
+      "release_id": 480575342,
+      "release_tag": "v0.11.1",
+      "release_url": "https://github.com/apolkosnik/Minimig_GameBub/releases/tag/v0.11.1",
+      "published_at": "2026-12-13T16:08:19Z",
+      "allow_legacy": false,
+      "asset_id": 875316883,
+      "asset_name": "gamebub-minimig-v0.11.1-04e2d91.zip",
+      "asset_size": 6066187,
+      "asset_sha256": "87dc554064282b498c79fbca753d4c4c7dc35dabd873de8ea5a308a5122fd753",
+      "asset_updated_at": "2026-12-13T16:08:17Z",
+      "download_url": "https://github.com/apolkosnik/Minimig_GameBub/releases/download/v0.11.1/gamebub-minimig-v0.11.1-04e2d91.zip",
+      "scanned_at": "2026-12-13T16:42:49Z",
+      "cores": [
+        {
+          "id": "apolkosnik.Minimig",
+          "name": "Minimig (Amiga)",
+          "author": "Minimig team, apolkosnik",
+          "description": null,
+          "version": "0.11.1",
+          "release_date": "2026-12-13",
+          "url": "https://github.com/apolkosnik/Minimig_GameBub",
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/apolkosnik.Minimig",
+          "zip_layout": "cores/<id>"
+        },
+        {
+          "id": "apolkosnik.Minimig040",
+          "name": "Minimig (Amiga, 68040)",
+          "author": "Minimig team, apolkosnik",
+          "description": null,
+          "version": "0.5.1",
+          "release_date": "2026-12-13",
+          "url": "https://github.com/apolkosnik/Minimig_GameBub",
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/apolkosnik.Minimig040",
+          "zip_layout": "cores/<id>"
         }
       ],
       "warnings": []
