@@ -1362,111 +1362,6 @@
       ],
       "warnings": []
     },
-    "871134694": {
-      "repo_id": 1354828824,
-      "repo": "neutralinsomniac/gamebub",
-      "release_id": 479691168,
-      "release_tag": "0.2.6",
-      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.6",
-      "published_at": "2026-12-12T17:45:47Z",
-      "allow_legacy": false,
-      "asset_id": 871134694,
-      "asset_name": "jeremy.NES-0.2.6.zip",
-      "asset_size": 1182331,
-      "asset_sha256": "21dd40dd106a632f90e03cad09bf727458ec238d0875dcd19803d56ea01d63f3",
-      "asset_updated_at": "2026-12-12T17:45:46Z",
-      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.6/jeremy.NES-0.2.6.zip",
-      "scanned_at": "2026-12-12T20:36:21Z",
-      "cores": [
-        {
-          "id": "jeremy.NES",
-          "name": "Nintendo (NES)",
-          "author": "jeremy",
-          "description": "MiSTer NES port with iNES/NES 2.0, FDS, NSF, expansion audio, save states, CRT filter, and dock multiplayer",
-          "version": "0.2.6",
-          "release_date": null,
-          "url": null,
-          "license": "GPL-3.0-or-later",
-          "min_firmware": "1.1.0-beta.5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "jeremy.NES",
-          "zip_layout": "<id>"
-        }
-      ],
-      "warnings": []
-    },
-    "871134698": {
-      "repo_id": 1354828824,
-      "repo": "neutralinsomniac/gamebub",
-      "release_id": 479691168,
-      "release_tag": "0.2.6",
-      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.6",
-      "published_at": "2026-12-12T17:45:47Z",
-      "allow_legacy": false,
-      "asset_id": 871134698,
-      "asset_name": "jeremy.PSX-0.2.6.zip",
-      "asset_size": 1453956,
-      "asset_sha256": "fd32c3c90aafd2d833cb7010b59865c8ce6cbaf1c8ea99f2baf25a4d66d9e20c",
-      "asset_updated_at": "2026-12-12T17:45:46Z",
-      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.6/jeremy.PSX-0.2.6.zip",
-      "scanned_at": "2026-12-12T20:36:22Z",
-      "cores": [
-        {
-          "id": "jeremy.PSX",
-          "name": "PlayStation",
-          "author": "jeremy",
-          "description": "MiSTer PlayStation port with on-demand disc streaming, memory cards, save states, CRT filter, and dock support",
-          "version": "0.2.6",
-          "release_date": null,
-          "url": null,
-          "license": "GPL-2.0-only",
-          "min_firmware": "1.1.0-beta.5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "jeremy.PSX",
-          "zip_layout": "<id>"
-        }
-      ],
-      "warnings": []
-    },
-    "871134700": {
-      "repo_id": 1354828824,
-      "repo": "neutralinsomniac/gamebub",
-      "release_id": 479691168,
-      "release_tag": "0.2.6",
-      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.6",
-      "published_at": "2026-12-12T17:45:47Z",
-      "allow_legacy": false,
-      "asset_id": 871134700,
-      "asset_name": "jeremy.SNES-0.2.6.zip",
-      "asset_size": 1516571,
-      "asset_sha256": "834f0ae6ea3f2e633a99808c30bfbecccfefbb3f635d7d74ad70c506743e8e10",
-      "asset_updated_at": "2026-12-12T17:45:46Z",
-      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.6/jeremy.SNES-0.2.6.zip",
-      "scanned_at": "2026-12-12T20:36:22Z",
-      "cores": [
-        {
-          "id": "jeremy.SNES",
-          "name": "Super Nintendo",
-          "author": "jeremy",
-          "description": "MiSTer SNES port with Super FX, SA-1, CX4, DSP-1/2/3/4, S-DD1, save states, and CRT filter",
-          "version": "0.2.6",
-          "release_date": null,
-          "url": null,
-          "license": "GPL-3.0-or-later",
-          "min_firmware": "1.1.0-beta.5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "jeremy.SNES",
-          "zip_layout": "<id>"
-        }
-      ],
-      "warnings": []
-    },
     "871490817": {
       "repo_id": 1426467873,
       "repo": "florin-byte/gamebub-gg",
@@ -1533,6 +1428,111 @@
           ],
           "core_path": "cores/Retro-Bub.Saturn",
           "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "872152933": {
+      "repo_id": 1354828824,
+      "repo": "neutralinsomniac/gamebub",
+      "release_id": 479915941,
+      "release_tag": "0.2.7",
+      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.7",
+      "published_at": "2026-12-12T23:10:03Z",
+      "allow_legacy": false,
+      "asset_id": 872152933,
+      "asset_name": "jeremy.SNES-0.2.7.zip",
+      "asset_size": 1493128,
+      "asset_sha256": "1956b62f52bb4dbbc04c2a6a27cafa2e5861f76c7bce6d3f3594a73af1a0edfe",
+      "asset_updated_at": "2026-12-12T23:10:02Z",
+      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.7/jeremy.SNES-0.2.7.zip",
+      "scanned_at": "2026-12-13T02:23:05Z",
+      "cores": [
+        {
+          "id": "jeremy.SNES",
+          "name": "Super Nintendo",
+          "author": "jeremy",
+          "description": "MiSTer SNES port with Super FX, SA-1, CX4, DSP-1/2/3/4, S-DD1, save states, and CRT filter",
+          "version": "0.2.7",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "jeremy.SNES",
+          "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "872152939": {
+      "repo_id": 1354828824,
+      "repo": "neutralinsomniac/gamebub",
+      "release_id": 479915941,
+      "release_tag": "0.2.7",
+      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.7",
+      "published_at": "2026-12-12T23:10:03Z",
+      "allow_legacy": false,
+      "asset_id": 872152939,
+      "asset_name": "jeremy.PSX-0.2.7.zip",
+      "asset_size": 1453956,
+      "asset_sha256": "701efc30f8ab0c6e7d80f1359d6ae300b9d4498e2cca964b53c70e24c53a759b",
+      "asset_updated_at": "2026-12-12T23:10:02Z",
+      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.7/jeremy.PSX-0.2.7.zip",
+      "scanned_at": "2026-12-13T02:23:05Z",
+      "cores": [
+        {
+          "id": "jeremy.PSX",
+          "name": "PlayStation",
+          "author": "jeremy",
+          "description": "MiSTer PlayStation port with on-demand disc streaming, memory cards, save states, CRT filter, and dock support",
+          "version": "0.2.7",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-2.0-only",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "jeremy.PSX",
+          "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "872152947": {
+      "repo_id": 1354828824,
+      "repo": "neutralinsomniac/gamebub",
+      "release_id": 479915941,
+      "release_tag": "0.2.7",
+      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.7",
+      "published_at": "2026-12-12T23:10:03Z",
+      "allow_legacy": false,
+      "asset_id": 872152947,
+      "asset_name": "jeremy.NES-0.2.7.zip",
+      "asset_size": 1182331,
+      "asset_sha256": "5094861faf06d9deda37cd256b082afd676a3040ac436c962fff58cac8f56bee",
+      "asset_updated_at": "2026-12-12T23:10:02Z",
+      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.7/jeremy.NES-0.2.7.zip",
+      "scanned_at": "2026-12-13T02:23:05Z",
+      "cores": [
+        {
+          "id": "jeremy.NES",
+          "name": "Nintendo (NES)",
+          "author": "jeremy",
+          "description": "MiSTer NES port with iNES/NES 2.0, FDS, NSF, expansion audio, save states, CRT filter, and dock multiplayer",
+          "version": "0.2.7",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "jeremy.NES",
+          "zip_layout": "<id>"
         }
       ],
       "warnings": []
