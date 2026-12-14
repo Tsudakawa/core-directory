@@ -156,6 +156,21 @@
       "repo_id": 1483417951,
       "repo": "yankaihero/gamebub-boogiewings",
       "requested_repo": "yankaihero/gamebub-boogiewings"
+    },
+    "1490604309": {
+      "repo_id": 1490604309,
+      "repo": "Tsudakawa/Taito-Aska-Arcade-Mister-Core-for-Game-Bub",
+      "requested_repo": "Tsudakawa/Taito-Aska-Arcade-Mister-Core-for-Game-Bub"
+    },
+    "1491773751": {
+      "repo_id": 1491773751,
+      "repo": "soiaf/WavPack-FPGA",
+      "requested_repo": "soiaf/WavPack-FPGA"
+    },
+    "1493222339": {
+      "repo_id": 1493222339,
+      "repo": "maturin44/Gamebub-MegaDrive-Core",
+      "requested_repo": "maturin44/Gamebub-MegaDrive-Core"
     }
   },
   "assets": {
@@ -321,77 +336,6 @@
       ],
       "asset_sha256": "eb30bdb21db72d7307b48553a2d45f38ff10c3276dfab4cbf4f1852481758e83"
     },
-    "626372108": {
-      "repo_id": 1402338035,
-      "repo": "danifunker/MacLC_GameBub",
-      "release_id": 408396464,
-      "release_tag": "v0.1.0",
-      "release_url": "https://github.com/danifunker/MacLC_GameBub/releases/tag/v0.1.0",
-      "published_at": "2026-10-09T22:29:00Z",
-      "allow_legacy": true,
-      "asset_id": 626372108,
-      "asset_name": "Macintosh.HD.zip",
-      "asset_size": 6639397,
-      "asset_updated_at": "2026-10-09T22:41:34Z",
-      "download_url": "https://github.com/danifunker/MacLC_GameBub/releases/download/v0.1.0/Macintosh.HD.zip",
-      "scanned_at": "2026-11-23T06:36:12Z",
-      "cores": [],
-      "warnings": [],
-      "asset_sha256": "80eca09488b1fce2fba5f2efb89c40720954d32b64f9f45a297865d70436bf48"
-    },
-    "626372227": {
-      "repo_id": 1402338035,
-      "repo": "danifunker/MacLC_GameBub",
-      "release_id": 408396464,
-      "release_tag": "v0.1.0",
-      "release_url": "https://github.com/danifunker/MacLC_GameBub/releases/tag/v0.1.0",
-      "published_at": "2026-10-09T22:29:00Z",
-      "allow_legacy": true,
-      "asset_id": 626372227,
-      "asset_name": "Empty.800K.boot.from.HD.zip",
-      "asset_size": 1356,
-      "asset_updated_at": "2026-10-09T22:41:34Z",
-      "download_url": "https://github.com/danifunker/MacLC_GameBub/releases/download/v0.1.0/Empty.800K.boot.from.HD.zip",
-      "scanned_at": "2026-11-23T06:36:12Z",
-      "cores": [],
-      "warnings": [],
-      "asset_sha256": "24ff3a7409dcb7d1b6f67cc49378bfb2fc04bd2063bc416936b3b756b5a99739"
-    },
-    "626382881": {
-      "repo_id": 1402338035,
-      "repo": "danifunker/MacLC_GameBub",
-      "release_id": 408396464,
-      "release_tag": "v0.1.0",
-      "release_url": "https://github.com/danifunker/MacLC_GameBub/releases/tag/v0.1.0",
-      "published_at": "2026-10-09T22:29:00Z",
-      "allow_legacy": true,
-      "asset_id": 626382881,
-      "asset_name": "MacLC_GameBub_20261008.zip",
-      "asset_size": 1016539,
-      "asset_updated_at": "2026-10-09T22:46:57Z",
-      "download_url": "https://github.com/danifunker/MacLC_GameBub/releases/download/v0.1.0/MacLC_GameBub_20261008.zip",
-      "scanned_at": "2026-11-23T06:36:13Z",
-      "cores": [
-        {
-          "id": "danifunker.MacLC",
-          "name": "Macintosh LC",
-          "author": "Dani Sarfati",
-          "description": null,
-          "version": "0.1.0",
-          "release_date": null,
-          "url": null,
-          "license": "GPL-3.0-or-later",
-          "min_firmware": null,
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "cores/danifunker.MacLC",
-          "zip_layout": "cores/<id>"
-        }
-      ],
-      "warnings": [],
-      "asset_sha256": "2b4b541e8aab0a3f77e65bff11e790c85e42a038d1de10cee82df4273a586a2b"
-    },
     "747400648": {
       "repo_id": 1457723580,
       "repo": "bobbobbaobab/gamebub-mister-gba",
@@ -552,92 +496,6 @@
             "gamebub_rev4"
           ],
           "core_path": "cores/Retro-Bub.Lynx",
-          "zip_layout": "cores/<id>"
-        }
-      ],
-      "warnings": []
-    },
-    "792186613": {
-      "repo_id": 1426467873,
-      "repo": "florin-byte/gamebub-gg",
-      "release_id": 458336080,
-      "release_tag": "v0.5.4",
-      "release_url": "https://github.com/florin-byte/gamebub-gg/releases/tag/v0.5.4",
-      "published_at": "2026-11-25T16:09:49Z",
-      "allow_legacy": false,
-      "asset_id": 792186613,
-      "asset_name": "gamegear-rev4-2026-11-25.zip",
-      "asset_size": 1183351,
-      "asset_sha256": "96e4a771c34ee864a9f622980e6b2d742befa9273ad4c68f0365f6cd859f24f5",
-      "asset_updated_at": "2026-11-25T16:07:11Z",
-      "download_url": "https://github.com/florin-byte/gamebub-gg/releases/download/v0.5.4/gamegear-rev4-2026-11-25.zip",
-      "scanned_at": "2026-11-25T21:44:17Z",
-      "cores": [
-        {
-          "id": "Retro-Bub.GG",
-          "name": "Game Gear",
-          "author": "MiSTer, Florin",
-          "description": "MiSTer Game Gear port with save states, Z80 Turbo, Extended Resolution, Integer and Nearest scaling, and Game Gear / Master System colors",
-          "version": "0.5.4",
-          "release_date": "2026-11-25",
-          "url": null,
-          "license": "GPL-3.0-only",
-          "min_firmware": "1.0.3",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "cores/Retro-Bub.GG",
-          "zip_layout": "cores/<id>"
-        }
-      ],
-      "warnings": []
-    },
-    "801910324": {
-      "repo_id": 1457307580,
-      "repo": "apolkosnik/Minimig_GameBub",
-      "release_id": 461026858,
-      "release_tag": "v0.11.0",
-      "release_url": "https://github.com/apolkosnik/Minimig_GameBub/releases/tag/v0.11.0",
-      "published_at": "2026-11-27T20:15:44Z",
-      "allow_legacy": false,
-      "asset_id": 801910324,
-      "asset_name": "gamebub-minimig-v0.11.0-b59d478.zip",
-      "asset_size": 6016350,
-      "asset_sha256": "eb9526629d9fff391d6f519da67f04e0bbbb37e5a22189ff5774fc2a6e466d4b",
-      "asset_updated_at": "2026-11-27T20:15:42Z",
-      "download_url": "https://github.com/apolkosnik/Minimig_GameBub/releases/download/v0.11.0/gamebub-minimig-v0.11.0-b59d478.zip",
-      "scanned_at": "2026-11-27T23:28:44Z",
-      "cores": [
-        {
-          "id": "apolkosnik.Minimig",
-          "name": "Minimig (Amiga)",
-          "author": "Minimig team, apolkosnik",
-          "description": null,
-          "version": "0.11.0",
-          "release_date": "2026-11-27",
-          "url": "https://github.com/apolkosnik/Minimig_GameBub",
-          "license": "GPL-3.0-or-later",
-          "min_firmware": "1.1.0-beta5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "cores/apolkosnik.Minimig",
-          "zip_layout": "cores/<id>"
-        },
-        {
-          "id": "apolkosnik.Minimig040",
-          "name": "Minimig (Amiga, 68040)",
-          "author": "Minimig team, apolkosnik",
-          "description": null,
-          "version": "0.5.0",
-          "release_date": "2026-11-27",
-          "url": "https://github.com/apolkosnik/Minimig_GameBub",
-          "license": "GPL-3.0-or-later",
-          "min_firmware": "1.1.0-beta5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "cores/apolkosnik.Minimig040",
           "zip_layout": "cores/<id>"
         }
       ],
@@ -1063,111 +921,6 @@
       ],
       "warnings": []
     },
-    "818459614": {
-      "repo_id": 1354828824,
-      "repo": "neutralinsomniac/gamebub",
-      "release_id": 465128555,
-      "release_tag": "0.2.3",
-      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.3",
-      "published_at": "2026-12-01T17:25:29Z",
-      "allow_legacy": false,
-      "asset_id": 818459614,
-      "asset_name": "jeremy.NES-0.2.3.zip",
-      "asset_size": 1172546,
-      "asset_sha256": "320eedce120e0ca19ae1ed42c01798ae9bf977291b639ce03d16c3f966df89ec",
-      "asset_updated_at": "2026-12-01T17:25:29Z",
-      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.3/jeremy.NES-0.2.3.zip",
-      "scanned_at": "2026-12-01T19:29:29Z",
-      "cores": [
-        {
-          "id": "jeremy.NES",
-          "name": "Nintendo (NES)",
-          "author": "jeremy",
-          "description": "MiSTer NES port with iNES/NES 2.0, FDS, NSF, expansion audio, save states, CRT filter, and dock multiplayer",
-          "version": "0.2.3",
-          "release_date": null,
-          "url": null,
-          "license": "GPL-3.0-or-later",
-          "min_firmware": "1.1.0-beta.5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "jeremy.NES",
-          "zip_layout": "<id>"
-        }
-      ],
-      "warnings": []
-    },
-    "818459615": {
-      "repo_id": 1354828824,
-      "repo": "neutralinsomniac/gamebub",
-      "release_id": 465128555,
-      "release_tag": "0.2.3",
-      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.3",
-      "published_at": "2026-12-01T17:25:29Z",
-      "allow_legacy": false,
-      "asset_id": 818459615,
-      "asset_name": "jeremy.SNES-0.2.3.zip",
-      "asset_size": 1516571,
-      "asset_sha256": "06d26f8b365b73bb455cb8503bba835acfbc9d9689d50bf0abb9287dd815d007",
-      "asset_updated_at": "2026-12-01T17:25:29Z",
-      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.3/jeremy.SNES-0.2.3.zip",
-      "scanned_at": "2026-12-01T19:29:29Z",
-      "cores": [
-        {
-          "id": "jeremy.SNES",
-          "name": "Super Nintendo",
-          "author": "jeremy",
-          "description": "MiSTer SNES port with Super FX, SA-1, CX4, DSP-1/2/3/4, S-DD1, save states, and CRT filter",
-          "version": "0.2.3",
-          "release_date": null,
-          "url": null,
-          "license": "GPL-3.0-or-later",
-          "min_firmware": "1.1.0-beta.5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "jeremy.SNES",
-          "zip_layout": "<id>"
-        }
-      ],
-      "warnings": []
-    },
-    "818459619": {
-      "repo_id": 1354828824,
-      "repo": "neutralinsomniac/gamebub",
-      "release_id": 465128555,
-      "release_tag": "0.2.3",
-      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.3",
-      "published_at": "2026-12-01T17:25:29Z",
-      "allow_legacy": false,
-      "asset_id": 818459619,
-      "asset_name": "jeremy.PSX-0.2.3.zip",
-      "asset_size": 1453956,
-      "asset_sha256": "da8a7b4df3ba2de81e8c4440e66787b7555960295e78ace44ffc2ef8b58d4fcc",
-      "asset_updated_at": "2026-12-01T17:25:29Z",
-      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.3/jeremy.PSX-0.2.3.zip",
-      "scanned_at": "2026-12-01T19:29:29Z",
-      "cores": [
-        {
-          "id": "jeremy.PSX",
-          "name": "PlayStation",
-          "author": "jeremy",
-          "description": "MiSTer PlayStation port with on-demand disc streaming, memory cards, save states, CRT filter, and dock support",
-          "version": "0.2.3",
-          "release_date": null,
-          "url": null,
-          "license": "GPL-2.0-only",
-          "min_firmware": "1.1.0-beta.5",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "jeremy.PSX",
-          "zip_layout": "<id>"
-        }
-      ],
-      "warnings": []
-    },
     "820435878": {
       "repo_id": 1480176973,
       "repo": "yankaihero/gamebub-m72",
@@ -1368,41 +1121,6 @@
         "yank.CPS2/core.json: unknown metadata key(s): 'min_firmware' (min_firmware belongs at the top level)"
       ]
     },
-    "828638412": {
-      "repo_id": 1472209201,
-      "repo": "florin-byte/gamebub-saturn",
-      "release_id": 468223103,
-      "release_tag": "v0.4.1",
-      "release_url": "https://github.com/florin-byte/gamebub-saturn/releases/tag/v0.4.1",
-      "published_at": "2026-12-03T19:14:04Z",
-      "allow_legacy": false,
-      "asset_id": 828638412,
-      "asset_name": "saturn-rev4-2026-12-03.zip",
-      "asset_size": 1703963,
-      "asset_sha256": "3d2ff15d891debc3d8d02e0df1139de9f74b4965282d3448371390d97d6ecb0d",
-      "asset_updated_at": "2026-12-03T19:13:59Z",
-      "download_url": "https://github.com/florin-byte/gamebub-saturn/releases/download/v0.4.1/saturn-rev4-2026-12-03.zip",
-      "scanned_at": "2026-12-04T09:45:10Z",
-      "cores": [
-        {
-          "id": "Retro-Bub.Saturn",
-          "name": "Sega Saturn",
-          "author": "MiSTer, Florin",
-          "description": "MiSTer Sega Saturn port for rev4: CD games from one bin with its cue, audio tracks, backup memory saves",
-          "version": "0.4.1",
-          "release_date": "2026-12-03",
-          "url": null,
-          "license": null,
-          "min_firmware": "1.0.3",
-          "targets": [
-            "gamebub_rev4"
-          ],
-          "core_path": "cores/Retro-Bub.Saturn",
-          "zip_layout": "cores/<id>"
-        }
-      ],
-      "warnings": []
-    },
     "830106040": {
       "repo_id": 1478762434,
       "repo": "yankaihero/gamebub-mvs",
@@ -1489,6 +1207,372 @@
           ],
           "core_path": "yank.BoogieWings",
           "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "858176376": {
+      "repo_id": 1490604309,
+      "repo": "Tsudakawa/Taito-Aska-Arcade-Mister-Core-for-Game-Bub",
+      "release_id": 476061157,
+      "release_tag": "1.0.0",
+      "release_url": "https://github.com/Tsudakawa/Taito-Aska-Arcade-Mister-Core-for-Game-Bub/releases/tag/1.0.0",
+      "published_at": "2026-12-10T01:51:15Z",
+      "allow_legacy": false,
+      "asset_id": 858176376,
+      "asset_name": "gamebub.zip",
+      "asset_size": 1050685,
+      "asset_sha256": "bd3a58774a852b3a01310aa00c762e9840e79f3d06ef2b954226771da5dfa61b",
+      "asset_updated_at": "2026-12-10T01:49:18Z",
+      "download_url": "https://github.com/Tsudakawa/Taito-Aska-Arcade-Mister-Core-for-Game-Bub/releases/download/1.0.0/gamebub.zip",
+      "scanned_at": "2026-12-10T02:45:00Z",
+      "cores": [
+        {
+          "id": "ToadyM.TaitoAsuka",
+          "name": "Taito Asuka",
+          "author": "Mister / Toady M",
+          "description": null,
+          "version": "1.0.0",
+          "release_date": null,
+          "url": null,
+          "license": null,
+          "min_firmware": "1.1.0-beta.4",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/ToadyM.TaitoAsuka",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "868446256": {
+      "repo_id": 1402338035,
+      "repo": "danifunker/MacLC_GameBub",
+      "release_id": 479131556,
+      "release_tag": "v1.2.2",
+      "release_url": "https://github.com/danifunker/MacLC_GameBub/releases/tag/v1.2.2",
+      "published_at": "2026-12-12T03:40:45Z",
+      "allow_legacy": false,
+      "asset_id": 868446256,
+      "asset_name": "MacLC_GameBub_20261211.zip",
+      "asset_size": 1120820,
+      "asset_sha256": "299e131e8d6af033891520aa895cf064ef6062af8a06d4126901036444039ef6",
+      "asset_updated_at": "2026-12-12T03:40:45Z",
+      "download_url": "https://github.com/danifunker/MacLC_GameBub/releases/download/v1.2.2/MacLC_GameBub_20261211.zip",
+      "scanned_at": "2026-12-12T10:19:24Z",
+      "cores": [
+        {
+          "id": "danifunker.MacLC",
+          "name": "Macintosh LC",
+          "author": "Dani Sarfati",
+          "description": "Apple Macintosh LC (1990) with colour, sound, hard disks of any size, floppies and a CD-ROM drive with CD audio. Runs System 7 from disk images on the SD card. Needs a Mac LC ROM.",
+          "version": "1.2.2",
+          "release_date": "2026-12-11",
+          "url": "https://github.com/danifunker/MacLC_GameBub",
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/danifunker.MacLC",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "868884814": {
+      "repo_id": 1493222339,
+      "repo": "maturin44/Gamebub-MegaDrive-Core",
+      "release_id": 479216342,
+      "release_tag": "v0.1.0",
+      "release_url": "https://github.com/maturin44/Gamebub-MegaDrive-Core/releases/tag/v0.1.0",
+      "published_at": "2026-12-12T06:17:16Z",
+      "allow_legacy": false,
+      "asset_id": 868884814,
+      "asset_name": "Maturin44.MegaDrive-rev4.zip",
+      "asset_size": 667457,
+      "asset_sha256": "15e8602312a1f7c777102a9454d2619fd17f33d61b8c2424804234f020388f61",
+      "asset_updated_at": "2026-12-12T06:17:15Z",
+      "download_url": "https://github.com/maturin44/Gamebub-MegaDrive-Core/releases/download/v0.1.0/Maturin44.MegaDrive-rev4.zip",
+      "scanned_at": "2026-12-12T20:36:20Z",
+      "cores": [
+        {
+          "id": "Maturin44.MegaDrive",
+          "name": "Sega Mega Drive",
+          "author": "Maturin44",
+          "description": null,
+          "version": "0.1.0",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/Maturin44.MegaDrive",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "871490817": {
+      "repo_id": 1426467873,
+      "repo": "florin-byte/gamebub-gg",
+      "release_id": 479769199,
+      "release_tag": "v0.5.5",
+      "release_url": "https://github.com/florin-byte/gamebub-gg/releases/tag/v0.5.5",
+      "published_at": "2026-12-12T19:32:13Z",
+      "allow_legacy": false,
+      "asset_id": 871490817,
+      "asset_name": "gamegear-rev4-2026-12-12.zip",
+      "asset_size": 1204119,
+      "asset_sha256": "d91aabd1e2ce7da47010f3b2291a9bae9f650fa5dffd5e6748dc4afb18749a4b",
+      "asset_updated_at": "2026-12-12T19:32:10Z",
+      "download_url": "https://github.com/florin-byte/gamebub-gg/releases/download/v0.5.5/gamegear-rev4-2026-12-12.zip",
+      "scanned_at": "2026-12-12T20:36:16Z",
+      "cores": [
+        {
+          "id": "Retro-Bub.GG",
+          "name": "Game Gear",
+          "author": "MiSTer, Florin",
+          "description": "MiSTer Game Gear port with save states, Z80 Turbo, Extended Resolution, Integer and Nearest scaling, and Game Gear / Master System colors",
+          "version": "0.5.5",
+          "release_date": "2026-12-12",
+          "url": null,
+          "license": "GPL-3.0-only",
+          "min_firmware": "1.0.3",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/Retro-Bub.GG",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "871516632": {
+      "repo_id": 1472209201,
+      "repo": "florin-byte/gamebub-saturn",
+      "release_id": 479775883,
+      "release_tag": "v0.5.0",
+      "release_url": "https://github.com/florin-byte/gamebub-saturn/releases/tag/v0.5.0",
+      "published_at": "2026-12-12T19:40:02Z",
+      "allow_legacy": false,
+      "asset_id": 871516632,
+      "asset_name": "saturn-rev4-2026-12-12.zip",
+      "asset_size": 1741861,
+      "asset_sha256": "a5232449697d51767299c6586c163e9d7fe21d755f015b427e700237faccf2aa",
+      "asset_updated_at": "2026-12-12T19:39:57Z",
+      "download_url": "https://github.com/florin-byte/gamebub-saturn/releases/download/v0.5.0/saturn-rev4-2026-12-12.zip",
+      "scanned_at": "2026-12-12T20:36:18Z",
+      "cores": [
+        {
+          "id": "Retro-Bub.Saturn",
+          "name": "Sega Saturn",
+          "author": "MiSTer, Florin",
+          "description": "MiSTer Sega Saturn port for rev4: CD games from one bin with its cue, audio tracks, backup memory saves",
+          "version": "0.5.0",
+          "release_date": "2026-12-12",
+          "url": null,
+          "license": null,
+          "min_firmware": "1.0.3",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/Retro-Bub.Saturn",
+          "zip_layout": "cores/<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "872152933": {
+      "repo_id": 1354828824,
+      "repo": "neutralinsomniac/gamebub",
+      "release_id": 479915941,
+      "release_tag": "0.2.7",
+      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.7",
+      "published_at": "2026-12-12T23:10:03Z",
+      "allow_legacy": false,
+      "asset_id": 872152933,
+      "asset_name": "jeremy.SNES-0.2.7.zip",
+      "asset_size": 1493128,
+      "asset_sha256": "1956b62f52bb4dbbc04c2a6a27cafa2e5861f76c7bce6d3f3594a73af1a0edfe",
+      "asset_updated_at": "2026-12-12T23:10:02Z",
+      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.7/jeremy.SNES-0.2.7.zip",
+      "scanned_at": "2026-12-13T02:23:05Z",
+      "cores": [
+        {
+          "id": "jeremy.SNES",
+          "name": "Super Nintendo",
+          "author": "jeremy",
+          "description": "MiSTer SNES port with Super FX, SA-1, CX4, DSP-1/2/3/4, S-DD1, save states, and CRT filter",
+          "version": "0.2.7",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "jeremy.SNES",
+          "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "872152939": {
+      "repo_id": 1354828824,
+      "repo": "neutralinsomniac/gamebub",
+      "release_id": 479915941,
+      "release_tag": "0.2.7",
+      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.7",
+      "published_at": "2026-12-12T23:10:03Z",
+      "allow_legacy": false,
+      "asset_id": 872152939,
+      "asset_name": "jeremy.PSX-0.2.7.zip",
+      "asset_size": 1453956,
+      "asset_sha256": "701efc30f8ab0c6e7d80f1359d6ae300b9d4498e2cca964b53c70e24c53a759b",
+      "asset_updated_at": "2026-12-12T23:10:02Z",
+      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.7/jeremy.PSX-0.2.7.zip",
+      "scanned_at": "2026-12-13T02:23:05Z",
+      "cores": [
+        {
+          "id": "jeremy.PSX",
+          "name": "PlayStation",
+          "author": "jeremy",
+          "description": "MiSTer PlayStation port with on-demand disc streaming, memory cards, save states, CRT filter, and dock support",
+          "version": "0.2.7",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-2.0-only",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "jeremy.PSX",
+          "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "872152947": {
+      "repo_id": 1354828824,
+      "repo": "neutralinsomniac/gamebub",
+      "release_id": 479915941,
+      "release_tag": "0.2.7",
+      "release_url": "https://github.com/neutralinsomniac/gamebub/releases/tag/0.2.7",
+      "published_at": "2026-12-12T23:10:03Z",
+      "allow_legacy": false,
+      "asset_id": 872152947,
+      "asset_name": "jeremy.NES-0.2.7.zip",
+      "asset_size": 1182331,
+      "asset_sha256": "5094861faf06d9deda37cd256b082afd676a3040ac436c962fff58cac8f56bee",
+      "asset_updated_at": "2026-12-12T23:10:02Z",
+      "download_url": "https://github.com/neutralinsomniac/gamebub/releases/download/0.2.7/jeremy.NES-0.2.7.zip",
+      "scanned_at": "2026-12-13T02:23:05Z",
+      "cores": [
+        {
+          "id": "jeremy.NES",
+          "name": "Nintendo (NES)",
+          "author": "jeremy",
+          "description": "MiSTer NES port with iNES/NES 2.0, FDS, NSF, expansion audio, save states, CRT filter, and dock multiplayer",
+          "version": "0.2.7",
+          "release_date": null,
+          "url": null,
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta.5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "jeremy.NES",
+          "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "874598404": {
+      "repo_id": 1491773751,
+      "repo": "soiaf/WavPack-FPGA",
+      "release_id": 477261672,
+      "release_tag": "v1.0.0",
+      "release_url": "https://github.com/soiaf/WavPack-FPGA/releases/tag/v1.0.0",
+      "published_at": "2026-12-10T20:13:44Z",
+      "allow_legacy": false,
+      "asset_id": 874598404,
+      "asset_name": "soiaf.WavPack.zip",
+      "asset_size": 1347966,
+      "asset_sha256": "cc3e417c6459dc4ae804f01890b9bde6695a0d382e1a7f755edc1c3b5f728b5a",
+      "asset_updated_at": "2026-12-13T12:48:30Z",
+      "download_url": "https://github.com/soiaf/WavPack-FPGA/releases/download/v1.0.0/soiaf.WavPack.zip",
+      "scanned_at": "2026-12-13T15:20:18Z",
+      "cores": [
+        {
+          "id": "soiaf.WavPack",
+          "name": "WavPack Player",
+          "author": "Peter McQuillan",
+          "description": "Plays WavPack music (lossless, hybrid with .wvc, DSD up to DSD256, gapless, with covers) from a pack made on a PC with mkwvpak, on the project's release page.",
+          "version": "1.0.0",
+          "release_date": null,
+          "url": "https://github.com/soiaf/WavPack-FPGA/blob/main/gamebub/pack/README.md",
+          "license": "CERN-OHL-W-2.0",
+          "min_firmware": "1.1.0",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "soiaf.WavPack",
+          "zip_layout": "<id>"
+        }
+      ],
+      "warnings": []
+    },
+    "875684104": {
+      "repo_id": 1457307580,
+      "repo": "apolkosnik/Minimig_GameBub",
+      "release_id": 480655271,
+      "release_tag": "v0.11.2",
+      "release_url": "https://github.com/apolkosnik/Minimig_GameBub/releases/tag/v0.11.2",
+      "published_at": "2026-12-13T17:46:54Z",
+      "allow_legacy": false,
+      "asset_id": 875684104,
+      "asset_name": "gamebub-minimig-v0.11.2-713196a.zip",
+      "asset_size": 6060781,
+      "asset_sha256": "037fb71b356d48983db6843e782bbac1c5040dd0792d65f076ec6ae17dbe7db4",
+      "asset_updated_at": "2026-12-13T17:46:52Z",
+      "download_url": "https://github.com/apolkosnik/Minimig_GameBub/releases/download/v0.11.2/gamebub-minimig-v0.11.2-713196a.zip",
+      "scanned_at": "2026-12-14T06:48:58Z",
+      "cores": [
+        {
+          "id": "apolkosnik.Minimig",
+          "name": "Minimig (Amiga)",
+          "author": "Minimig team, apolkosnik",
+          "description": null,
+          "version": "0.11.2",
+          "release_date": "2026-12-13",
+          "url": "https://github.com/apolkosnik/Minimig_GameBub",
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/apolkosnik.Minimig",
+          "zip_layout": "cores/<id>"
+        },
+        {
+          "id": "apolkosnik.Minimig040",
+          "name": "Minimig (Amiga, 68040)",
+          "author": "Minimig team, apolkosnik",
+          "description": null,
+          "version": "0.5.2",
+          "release_date": "2026-12-13",
+          "url": "https://github.com/apolkosnik/Minimig_GameBub",
+          "license": "GPL-3.0-or-later",
+          "min_firmware": "1.1.0-beta5",
+          "targets": [
+            "gamebub_rev4"
+          ],
+          "core_path": "cores/apolkosnik.Minimig040",
+          "zip_layout": "cores/<id>"
         }
       ],
       "warnings": []
