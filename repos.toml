@@ -77,6 +77,9 @@ assets = [
 ]
 
 [[repos]]
+repo = "Tsudakawa/Neo-Geo-Pocket-Color"
+
+[[repos]]
 repo = "Tsudakawa/PcEngine-TG-16-Mister-port-for-Game-Bub"
 
 [[repos]]
